@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 156 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 156 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 156 25% 15%;
+
+    --primary: 156 50% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 45 50% 85%;
+    --secondary-foreground: 156 25% 15%;
+
+    --muted: 156 15% 95%;
+    --muted-foreground: 156 15% 45%;
+
+    --accent: 45 80% 60%;
+    --accent-foreground: 156 25% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 156 20% 88%;
+    --input: 156 20% 88%;
+    --ring: 156 50% 35%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Islamic theme colors */
+    --islamic-green-50: 156 50% 97%;
+    --islamic-green-100: 156 45% 92%;
+    --islamic-green-200: 156 40% 82%;
+    --islamic-green-300: 156 35% 72%;
+    --islamic-green-400: 156 40% 55%;
+    --islamic-green-500: 156 50% 35%;
+    --islamic-green-600: 156 55% 28%;
+    --islamic-green-700: 156 60% 22%;
+    --islamic-green-800: 156 65% 18%;
+    --islamic-green-900: 156 70% 12%;
+
+    --islamic-gold-50: 45 80% 95%;
+    --islamic-gold-100: 45 75% 88%;
+    --islamic-gold-200: 45 70% 78%;
+    --islamic-gold-300: 45 65% 68%;
+    --islamic-gold-400: 45 70% 58%;
+    --islamic-gold-500: 45 80% 50%;
+    --islamic-gold-600: 45 85% 45%;
+    --islamic-gold-700: 45 90% 38%;
+    --islamic-gold-800: 45 95% 32%;
+    --islamic-gold-900: 45 100% 25%;
+
+    --islamic-white: 0 0% 100%;
+    --islamic-cream: 45 20% 96%;
+  }
+
+  .dark {
+    --background: 156 25% 8%;
+    --foreground: 156 15% 90%;
+
+    --card: 156 25% 10%;
+    --card-foreground: 156 15% 90%;
+
+    --popover: 156 25% 10%;
+    --popover-foreground: 156 15% 90%;
+
+    --primary: 156 45% 55%;
+    --primary-foreground: 156 25% 8%;
+
+    --secondary: 156 15% 15%;
+    --secondary-foreground: 156 15% 90%;
+
+    --muted: 156 15% 15%;
+    --muted-foreground: 156 10% 65%;
+
+    --accent: 45 60% 45%;
+    --accent-foreground: 156 25% 8%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 156 20% 18%;
+    --input: 156 20% 18%;
+    --ring: 156 45% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold;
+  }
+
+  .arabic-text {
+    @apply font-arabic;
+    direction: rtl;
+  }
+
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  /* AI Chat Animations */
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.3s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.3s ease-out;
+  }
+
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-150 {
+    animation-delay: 150ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  /* Immersive Chat Animations */
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  @keyframes waveGlow {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.3));
+    }
+    50% {
+      filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.6));
+    }
+  }
+
+  .wave-animation {
+    animation: waveGlow 2s ease-in-out infinite;
+  }
+
+  /* 3D Flip Card Animations for Stories */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .transform-style-preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  /* Hide scrollbar for story container */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Smooth snap scrolling */
+  .snap-x {
+    scroll-snap-type: x mandatory;
+  }
+
+  .snap-center {
+    scroll-snap-align: center;
+  }
+}
