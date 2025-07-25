@@ -189,13 +189,13 @@ export default function AdminDashboard() {
             <ResponsiveContainer width="100%" height={300}>
               <LineChart data={userGrowthData}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="month" />
-                <YAxis />
+                <XAxis dataKey="month" tick={true} />
+                <YAxis tick={true} />
                 <Tooltip />
-                <Line 
-                  type="monotone" 
-                  dataKey="users" 
-                  stroke="#059669" 
+                <Line
+                  type="monotone"
+                  dataKey="users"
+                  stroke="#059669"
                   strokeWidth={3}
                   dot={{ fill: '#059669', strokeWidth: 2, r: 4 }}
                 />
