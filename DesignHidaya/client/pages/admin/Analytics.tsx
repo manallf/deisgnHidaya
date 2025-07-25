@@ -201,8 +201,8 @@ export default function AdminAnalytics() {
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={topCountriesData} layout="horizontal">
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis type="number" />
-                <YAxis dataKey="country" type="category" width={100} />
+                <XAxis type="number" tick={true} />
+                <YAxis dataKey="country" type="category" width={100} tick={true} />
                 <Tooltip />
                 <Bar dataKey="users" fill="#059669" radius={[0, 4, 4, 0]} />
               </BarChart>
