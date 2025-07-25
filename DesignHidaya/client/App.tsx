@@ -125,6 +125,116 @@ const App = () => (
             }
           />
 
+          {/* Admin Sub-routes */}
+          <Route
+            path="/admin/users/volunteers"
+            element={
+              <AdminLayout>
+                <AdminUsers />
+              </AdminLayout>
+            }
+          />
+          <Route
+            path="/admin/users/applications"
+            element={
+              <AdminLayout>
+                <AdminUsers />
+              </AdminLayout>
+            }
+          />
+          <Route
+            path="/admin/questions/flagged"
+            element={
+              <AdminLayout>
+                <AdminQuestions />
+              </AdminLayout>
+            }
+          />
+          <Route
+            path="/admin/answers"
+            element={
+              <AdminLayout>
+                <AdminQuestions />
+              </AdminLayout>
+            }
+          />
+          <Route
+            path="/admin/lessons/add"
+            element={
+              <AdminLayout>
+                <AdminLessons />
+              </AdminLayout>
+            }
+          />
+          <Route
+            path="/admin/stories/add"
+            element={
+              <AdminLayout>
+                <AdminStories />
+              </AdminLayout>
+            }
+          />
+          <Route
+            path="/admin/mosques"
+            element={
+              <AdminLayout>
+                <div className="p-6">
+                  <h1 className="text-3xl font-bold text-islamic-green-800 mb-4">Mosques Management</h1>
+                  <p className="text-islamic-green-600">Manage mosque listings and information.</p>
+                </div>
+              </AdminLayout>
+            }
+          />
+          <Route
+            path="/admin/flags"
+            element={
+              <AdminLayout>
+                <div className="p-6">
+                  <h1 className="text-3xl font-bold text-islamic-green-800 mb-4">Flags / Reports</h1>
+                  <p className="text-islamic-green-600">Review and manage flagged content and reports.</p>
+                </div>
+              </AdminLayout>
+            }
+          />
+          <Route
+            path="/admin/notifications"
+            element={
+              <AdminLayout>
+                <div className="p-6">
+                  <h1 className="text-3xl font-bold text-islamic-green-800 mb-4">Notifications</h1>
+                  <p className="text-islamic-green-600">Send and manage platform notifications.</p>
+                </div>
+              </AdminLayout>
+            }
+          />
+          <Route
+            path="/admin/settings"
+            element={
+              <AdminLayout>
+                <div className="p-6">
+                  <h1 className="text-3xl font-bold text-islamic-green-800 mb-4">Settings</h1>
+                  <p className="text-islamic-green-600">Configure platform settings and preferences.</p>
+                </div>
+              </AdminLayout>
+            }
+          />
+          <Route
+            path="/admin/ai-insights/*"
+            element={
+              <AdminLayout>
+                <AdminAnalytics />
+              </AdminLayout>
+            }
+          />
+          <Route
+            path="/admin/analytics/*"
+            element={
+              <AdminLayout>
+                <AdminAnalytics />
+              </AdminLayout>
+            }
+          />
+
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
