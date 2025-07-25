@@ -164,27 +164,27 @@ export default function AdminAnalytics() {
             <ResponsiveContainer width="100%" height={300}>
               <LineChart data={userGrowthData}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="month" />
-                <YAxis />
+                <XAxis dataKey="month" tick={true} />
+                <YAxis tick={true} />
                 <Tooltip />
-                <Line 
-                  type="monotone" 
-                  dataKey="users" 
-                  stroke="#059669" 
+                <Line
+                  type="monotone"
+                  dataKey="users"
+                  stroke="#059669"
                   strokeWidth={3}
                   name="Users"
                 />
-                <Line 
-                  type="monotone" 
-                  dataKey="questions" 
-                  stroke="#0891b2" 
+                <Line
+                  type="monotone"
+                  dataKey="questions"
+                  stroke="#0891b2"
                   strokeWidth={2}
                   name="Questions"
                 />
-                <Line 
-                  type="monotone" 
-                  dataKey="lessons" 
-                  stroke="#7c3aed" 
+                <Line
+                  type="monotone"
+                  dataKey="lessons"
+                  stroke="#7c3aed"
                   strokeWidth={2}
                   name="Lessons"
                 />
