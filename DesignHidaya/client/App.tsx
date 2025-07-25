@@ -99,6 +99,22 @@ const App = () => (
               </AdminLayout>
             }
           />
+          <Route
+            path="/admin/lessons"
+            element={
+              <AdminLayout>
+                <AdminLessons />
+              </AdminLayout>
+            }
+          />
+          <Route
+            path="/admin/stories"
+            element={
+              <AdminLayout>
+                <AdminStories />
+              </AdminLayout>
+            }
+          />
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
