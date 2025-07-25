@@ -21,6 +21,7 @@ import AdminUsers from "./pages/admin/Users";
 import AdminQuestions from "./pages/admin/Questions";
 import AdminLessons from "./pages/admin/Lessons";
 import AdminStories from "./pages/admin/Stories";
+import AdminAnalytics from "./pages/admin/Analytics";
 
 const queryClient = new QueryClient();
 
