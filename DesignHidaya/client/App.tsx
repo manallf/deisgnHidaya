@@ -19,6 +19,8 @@ import AdminLayout from "./components/AdminLayout";
 import AdminDashboard from "./pages/admin/Dashboard";
 import AdminUsers from "./pages/admin/Users";
 import AdminQuestions from "./pages/admin/Questions";
+import AdminLessons from "./pages/admin/Lessons";
+import AdminStories from "./pages/admin/Stories";
 
 const queryClient = new QueryClient();
 
