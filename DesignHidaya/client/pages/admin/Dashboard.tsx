@@ -242,8 +242,8 @@ export default function AdminDashboard() {
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={questionCategoriesData}>
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="category" />
-              <YAxis />
+              <XAxis dataKey="category" tick={true} />
+              <YAxis tick={true} />
               <Tooltip />
               <Bar dataKey="count" fill="#059669" radius={[4, 4, 0, 0]} />
             </BarChart>
