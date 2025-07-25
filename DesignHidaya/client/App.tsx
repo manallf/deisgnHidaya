@@ -15,6 +15,10 @@ import Profile from "./pages/Profile";
 import Stories from "./pages/Stories";
 import ImmersiveChat from "./pages/ImmersiveChat";
 import NotFound from "./pages/NotFound";
+import AdminLayout from "./components/AdminLayout";
+import AdminDashboard from "./pages/admin/Dashboard";
+import AdminUsers from "./pages/admin/Users";
+import AdminQuestions from "./pages/admin/Questions";
 
 const queryClient = new QueryClient();
 
