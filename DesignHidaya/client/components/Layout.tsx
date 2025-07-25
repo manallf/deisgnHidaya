@@ -76,19 +76,19 @@ export default function Layout({ children, userRole = "user" }: LayoutProps) {
       id: "dashboard",
       label: "Admin Dashboard",
       icon: Settings,
-      action: () => console.log("Navigate to Admin Dashboard"),
+      action: () => navigate("/admin/dashboard"),
     },
     {
       id: "flagged",
       label: "Review Flagged Answers",
       icon: Flag,
-      action: () => console.log("Review Flagged Answers"),
+      action: () => navigate("/admin/questions?filter=flagged"),
     },
     {
       id: "promote",
       label: "Promote Volunteers",
       icon: UserPlus,
-      action: () => console.log("Promote Volunteers"),
+      action: () => navigate("/admin/users/applications"),
     },
   ];
 
