@@ -728,7 +728,7 @@ export default function AdminQuestions() {
                     <Avatar className="h-8 w-8">
                       <AvatarImage src="/placeholder.svg" />
                       <AvatarFallback className="bg-islamic-green-100 text-islamic-green-700">
-                        {selectedQuestion.user.name.split(' ').map(n => n[0]).join('')}
+                        {selectedQuestion.user.name.split(' ').map((n: string) => n[0]).join('')}
                       </AvatarFallback>
                     </Avatar>
                     <div>
@@ -739,8 +739,14 @@ export default function AdminQuestions() {
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    {getStatusBadge(selectedQuestion)}
-                    {getVisibilityBadge(selectedQuestion.isPublic)}
+                    <StatusBadge
+                      status={selectedQuestion.isFlagged ? "Flagged" : selectedQuestion.isAnswered ? "Answered" : "Pending"}
+                      variant={selectedQuestion.isFlagged ? "destructive" : selectedQuestion.isAnswered ? "success" : "warning"}
+                    />
+                    <StatusBadge
+                      status={selectedQuestion.isPublic ? "Public" : "Private"}
+                      variant={selectedQuestion.isPublic ? "default" : "warning"}
+                    />
                     <Badge variant="outline">{selectedQuestion.category}</Badge>
                   </div>
                 </div>
@@ -780,7 +786,7 @@ export default function AdminQuestions() {
                           <Avatar className="h-6 w-6">
                             <AvatarImage src="/placeholder.svg" />
                             <AvatarFallback className="bg-green-100 text-green-700 text-xs">
-                              {answer.volunteer.name.split(' ').map(n => n[0]).join('')}
+                              {answer.volunteer.name.split(' ').map((n: string) => n[0]).join('')}
                             </AvatarFallback>
                           </Avatar>
                           <div>
@@ -793,9 +799,7 @@ export default function AdminQuestions() {
                             </div>
                           </div>
                           {answer.isTopAnswer && (
-                            <Badge variant="default" className="bg-green-100 text-green-800 text-xs">
-                              Top Answer
-                            </Badge>
+                            <StatusBadge status="Top Answer" variant="success" />
                           )}
                         </div>
                         <div className="text-sm text-muted-foreground">
@@ -816,8 +820,137 @@ export default function AdminQuestions() {
             <Button variant="outline" onClick={() => setIsViewDialogOpen(false)}>
               Close
             </Button>
-            <Button className="bg-islamic-green-600 hover:bg-islamic-green-700">
+            <Button
+              className="bg-islamic-green-600 hover:bg-islamic-green-700"
+              onClick={() => {
+                setIsViewDialogOpen(false);
+                if (selectedQuestion) {
+                  setEditText(selectedQuestion.text);
+                  setEditCategory(selectedQuestion.category);
+                  setIsEditDialogOpen(true);
+                }
+              }}
+            >
               Edit Question
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Edit Question Dialog */}
+      <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Edit Question</DialogTitle>
+            <DialogDescription>
+              Update the question text and category
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="editCategory">Category</Label>
+              <Select value={editCategory} onValueChange={setEditCategory}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Prayer">Prayer</SelectItem>
+                  <SelectItem value="Fasting">Fasting</SelectItem>
+                  <SelectItem value="Purification">Purification</SelectItem>
+                  <SelectItem value="Lifestyle">Lifestyle</SelectItem>
+                  <SelectItem value="Family">Family</SelectItem>
+                  <SelectItem value="Business">Business</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="editText">Question Text</Label>
+              <Textarea
+                id="editText"
+                value={editText}
+                onChange={(e) => setEditText(e.target.value)}
+                placeholder="Enter question text..."
+                rows={6}
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              onClick={handleSaveEdit}
+              className="bg-islamic-green-600 hover:bg-islamic-green-700"
+              disabled={!editText.trim()}
+            >
+              Save Changes
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* View Answer Dialog */}
+      <Dialog open={isAnswerViewOpen} onOpenChange={setIsAnswerViewOpen}>
+        <DialogContent className="max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>Answer Details</DialogTitle>
+            <DialogDescription>
+              View full answer and details
+            </DialogDescription>
+          </DialogHeader>
+          {selectedAnswer && (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <Avatar className="h-10 w-10">
+                    <AvatarImage src="/placeholder.svg" />
+                    <AvatarFallback className="bg-green-100 text-green-700">
+                      {selectedAnswer.volunteer.name.split(' ').map((n: string) => n[0]).join('')}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="font-medium">{selectedAnswer.volunteer.name}</p>
+                    <div className="flex items-center gap-1">
+                      <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                      <span className="text-sm text-muted-foreground">{selectedAnswer.volunteer.rating}/5</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span>{selectedAnswer.upvotes} upvotes</span>
+                  </div>
+                  <StatusBadge
+                    status={selectedAnswer.isFlagged ? "Flagged" : selectedAnswer.isHidden ? "Hidden" : "Active"}
+                    variant={selectedAnswer.isFlagged ? "destructive" : selectedAnswer.isHidden ? "warning" : "success"}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <h3 className="font-medium text-sm text-muted-foreground">Question:</h3>
+                <p className="text-sm bg-gray-50 p-3 rounded">{selectedAnswer.questionText}</p>
+              </div>
+
+              <div className="space-y-2">
+                <h3 className="font-medium text-sm text-muted-foreground">Answer:</h3>
+                <div className="bg-gray-50 p-4 rounded-lg">
+                  <p className="text-gray-800 leading-relaxed">{selectedAnswer.text}</p>
+                </div>
+              </div>
+
+              <div className="text-xs text-muted-foreground">
+                Posted on {new Date(selectedAnswer.createdAt).toLocaleDateString()} • Language: {selectedAnswer.language}
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsAnswerViewOpen(false)}>
+              Close
+            </Button>
+            <Button className="bg-islamic-green-600 hover:bg-islamic-green-700">
+              Edit Answer
             </Button>
           </DialogFooter>
         </DialogContent>
