@@ -665,13 +665,18 @@ export default function AdminUsers() {
                 <Avatar className="h-16 w-16">
                   <AvatarImage src="/placeholder.svg" />
                   <AvatarFallback className="bg-islamic-green-100 text-islamic-green-700 text-lg">
-                    {selectedUser.displayName.split(' ').map(n => n[0]).join('')}
+                    {selectedUser.displayName.split(' ').map((n: string) => n[0]).join('')}
                   </AvatarFallback>
                 </Avatar>
                 <div>
                   <h3 className="text-lg font-semibold">{selectedUser.displayName}</h3>
                   <p className="text-muted-foreground">{selectedUser.email}</p>
-                  {getRoleBadge(selectedUser.role)}
+                  <div className="mt-2">
+                    <StatusBadge
+                      status={selectedUser.role === "user" ? "User" : selectedUser.role === "certified_volunteer" ? "Volunteer" : "Admin"}
+                      variant={selectedUser.role === "user" ? "default" : selectedUser.role === "certified_volunteer" ? "success" : "destructive"}
+                    />
+                  </div>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -711,6 +716,111 @@ export default function AdminUsers() {
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsViewDialogOpen(false)}>
               Close
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Application Review Dialog */}
+      <Dialog open={isApplicationReviewOpen} onOpenChange={setIsApplicationReviewOpen}>
+        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Review Volunteer Application</DialogTitle>
+            <DialogDescription>
+              Review the applicant's credentials and knowledge answers
+            </DialogDescription>
+          </DialogHeader>
+          {selectedApplication && (
+            <div className="space-y-6">
+              {/* Applicant Info */}
+              <div className="grid grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg">
+                <div>
+                  <label className="text-sm font-medium">Name</label>
+                  <p className="text-sm">{selectedApplication.name}</p>
+                </div>
+                <div>
+                  <label className="text-sm font-medium">Email</label>
+                  <p className="text-sm">{selectedApplication.email}</p>
+                </div>
+                <div>
+                  <label className="text-sm font-medium">Country</label>
+                  <p className="text-sm">{selectedApplication.country}</p>
+                </div>
+                <div>
+                  <label className="text-sm font-medium">Languages</label>
+                  <p className="text-sm">{selectedApplication.languages.join(", ")}</p>
+                </div>
+                <div className="col-span-2">
+                  <label className="text-sm font-medium">Bio</label>
+                  <p className="text-sm mt-1">{selectedApplication.bio}</p>
+                </div>
+              </div>
+
+              {/* Credentials */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-semibold">Uploaded Credentials</h3>
+                <div className="flex gap-4">
+                  {selectedApplication.certificate && (
+                    <div className="flex items-center gap-2 p-3 border rounded-lg">
+                      <FileText className="h-5 w-5 text-blue-600" />
+                      <span className="text-sm">Certificate: {selectedApplication.certificate}</span>
+                    </div>
+                  )}
+                  {selectedApplication.video && (
+                    <div className="flex items-center gap-2 p-3 border rounded-lg">
+                      <Video className="h-5 w-5 text-green-600" />
+                      <span className="text-sm">Video: {selectedApplication.video}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Knowledge Questions */}
+              <div className="space-y-4">
+                <h3 className="text-lg font-semibold">Islamic Knowledge Answers</h3>
+                {selectedApplication.knowledgeAnswers.map((qa, index) => (
+                  <div key={index} className="border rounded-lg p-4 space-y-2">
+                    <h4 className="font-medium text-islamic-green-700">
+                      Question {index + 1}: {qa.question}
+                    </h4>
+                    <p className="text-sm text-gray-700 bg-gray-50 p-3 rounded">
+                      {qa.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Rejection Reason (if rejecting) */}
+              <div className="space-y-2">
+                <Label htmlFor="rejectionReason">Rejection Reason (if rejecting)</Label>
+                <Textarea
+                  id="rejectionReason"
+                  value={rejectionReason}
+                  onChange={(e) => setRejectionReason(e.target.value)}
+                  placeholder="Provide a reason for rejection..."
+                  rows={3}
+                />
+              </div>
+            </div>
+          )}
+          <DialogFooter className="flex gap-2">
+            <Button variant="outline" onClick={() => setIsApplicationReviewOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={handleRejectApplication}
+              disabled={!rejectionReason.trim()}
+            >
+              <X className="mr-2 h-4 w-4" />
+              Reject
+            </Button>
+            <Button
+              onClick={handleApproveApplication}
+              className="bg-islamic-green-600 hover:bg-islamic-green-700"
+            >
+              <Check className="mr-2 h-4 w-4" />
+              Approve
             </Button>
           </DialogFooter>
         </DialogContent>
