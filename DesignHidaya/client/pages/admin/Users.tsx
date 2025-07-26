@@ -256,54 +256,254 @@ export default function AdminUsers() {
     },
   ];
 
-  const filteredUsers = users.filter((user) => {
-    const matchesSearch = user.displayName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         user.email.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesRole = roleFilter === "all" || user.role === roleFilter;
-    const matchesCountry = countryFilter === "all" || user.country === countryFilter;
-    const matchesLanguage = languageFilter === "all" || user.language === languageFilter;
+  // Table configurations
+  const userColumns: Column[] = [
+    {
+      key: "displayName",
+      label: "Name",
+      sortable: true,
+      render: (value, row) => (
+        <div className="flex items-center gap-3">
+          <Avatar className="h-8 w-8">
+            <AvatarImage src="/placeholder.svg" />
+            <AvatarFallback className="bg-islamic-green-100 text-islamic-green-700">
+              {row.displayName.split(' ').map((n: string) => n[0]).join('')}
+            </AvatarFallback>
+          </Avatar>
+          <div>
+            <p className="font-medium">{value}</p>
+            <p className="text-sm text-muted-foreground">{row.email}</p>
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: "role",
+      label: "Role",
+      sortable: true,
+      render: (value) => {
+        const variants = {
+          user: "default" as const,
+          certified_volunteer: "success" as const,
+          admin: "destructive" as const,
+        };
+        const labels = {
+          user: "User",
+          certified_volunteer: "Volunteer",
+          admin: "Admin",
+        };
+        return <StatusBadge status={labels[value as keyof typeof labels]} variant={variants[value as keyof typeof variants]} />;
+      },
+    },
+    {
+      key: "country",
+      label: "Country",
+      sortable: true,
+    },
+    {
+      key: "language",
+      label: "Language",
+      sortable: true,
+    },
+    {
+      key: "joinedAt",
+      label: "Joined",
+      sortable: true,
+      render: (value) => new Date(value).toLocaleDateString(),
+    },
+    {
+      key: "questionsAsked",
+      label: "Activity",
+      render: (value, row) => (
+        <div className="text-sm">
+          <p>Questions: {value}</p>
+          {row.questionsAnswered && (
+            <p className="text-green-600">Answers: {row.questionsAnswered}</p>
+          )}
+          {row.rating && (
+            <p className="text-yellow-600">Rating: {row.rating}/5</p>
+          )}
+        </div>
+      ),
+    },
+  ];
 
-    return matchesSearch && matchesRole && matchesCountry && matchesLanguage;
-  });
+  const applicationColumns: Column[] = [
+    {
+      key: "name",
+      label: "Name",
+      sortable: true,
+      render: (value, row) => (
+        <div>
+          <p className="font-medium">{value}</p>
+          <p className="text-sm text-muted-foreground">{row.email}</p>
+        </div>
+      ),
+    },
+    {
+      key: "country",
+      label: "Country",
+      sortable: true,
+    },
+    {
+      key: "languages",
+      label: "Languages",
+      render: (value) => value.join(", "),
+    },
+    {
+      key: "status",
+      label: "Status",
+      sortable: true,
+      render: (value) => {
+        const variants = {
+          pending: "warning" as const,
+          approved: "success" as const,
+          rejected: "destructive" as const,
+        };
+        return <StatusBadge status={value.charAt(0).toUpperCase() + value.slice(1)} variant={variants[value as keyof typeof variants]} />;
+      },
+    },
+    {
+      key: "appliedAt",
+      label: "Applied",
+      sortable: true,
+      render: (value) => new Date(value).toLocaleDateString(),
+    },
+  ];
 
-  const getRoleBadge = (role: string) => {
-    const styles = {
-      user: "bg-blue-100 text-blue-800",
-      certified_volunteer: "bg-green-100 text-green-800",
-      admin: "bg-red-100 text-red-800",
-    };
-    
-    const labels = {
-      user: "User",
-      certified_volunteer: "Volunteer",
-      admin: "Admin",
-    };
+  const userFilters: FilterOption[] = [
+    {
+      key: "role",
+      label: "Role",
+      options: [
+        { value: "user", label: "Users" },
+        { value: "certified_volunteer", label: "Volunteers" },
+        { value: "admin", label: "Admins" },
+      ],
+    },
+    {
+      key: "country",
+      label: "Country",
+      options: [
+        { value: "Saudi Arabia", label: "Saudi Arabia" },
+        { value: "Pakistan", label: "Pakistan" },
+        { value: "United States", label: "United States" },
+        { value: "Lebanon", label: "Lebanon" },
+        { value: "Malaysia", label: "Malaysia" },
+        { value: "Egypt", label: "Egypt" },
+        { value: "Morocco", label: "Morocco" },
+        { value: "Turkey", label: "Turkey" },
+      ],
+    },
+    {
+      key: "language",
+      label: "Language",
+      options: [
+        { value: "English", label: "English" },
+        { value: "Arabic", label: "Arabic" },
+        { value: "Urdu", label: "Urdu" },
+        { value: "Turkish", label: "Turkish" },
+      ],
+    },
+  ];
 
-    return (
-      <Badge className={styles[role as keyof typeof styles]}>
-        {labels[role as keyof typeof labels]}
-      </Badge>
-    );
+  const applicationFilters: FilterOption[] = [
+    {
+      key: "status",
+      label: "Status",
+      options: [
+        { value: "pending", label: "Pending" },
+        { value: "approved", label: "Approved" },
+        { value: "rejected", label: "Rejected" },
+      ],
+    },
+    {
+      key: "country",
+      label: "Country",
+      options: [
+        { value: "Jordan", label: "Jordan" },
+        { value: "Nigeria", label: "Nigeria" },
+        { value: "Bangladesh", label: "Bangladesh" },
+      ],
+    },
+  ];
+
+  const userActions: Action[] = [
+    {
+      label: "View Details",
+      icon: Eye,
+      onClick: (user) => {
+        setSelectedUser(user);
+        setIsViewDialogOpen(true);
+      },
+    },
+    {
+      label: "Edit User",
+      icon: Edit,
+      onClick: (user) => {
+        setSelectedUser(user);
+        setIsEditDialogOpen(true);
+      },
+    },
+    {
+      label: "Upgrade to Volunteer",
+      icon: UserPlus,
+      onClick: (user) => {
+        toast({
+          title: "User upgraded",
+          description: `${user.displayName} has been upgraded to volunteer.`,
+        });
+      },
+      show: (user) => user.role === "user",
+    },
+    {
+      label: "Delete User",
+      icon: Trash2,
+      onClick: (user) => {
+        toast({
+          title: "User deleted",
+          description: `${user.displayName} has been removed.`,
+          variant: "destructive",
+        });
+      },
+      variant: "destructive",
+    },
+  ];
+
+  const applicationActions: Action[] = [
+    {
+      label: "Review Application",
+      icon: Eye,
+      onClick: (application) => {
+        setSelectedApplication(application);
+        setIsApplicationReviewOpen(true);
+      },
+      show: (app) => app.status === "pending",
+    },
+  ];
+
+  const handleApproveApplication = () => {
+    if (selectedApplication) {
+      toast({
+        title: "Application approved",
+        description: `${selectedApplication.name} has been approved as a volunteer.`,
+      });
+      setIsApplicationReviewOpen(false);
+      setSelectedApplication(null);
+    }
   };
 
-  const handleViewUser = (user: User) => {
-    setSelectedUser(user);
-    setIsViewDialogOpen(true);
-  };
-
-  const handleEditUser = (user: User) => {
-    setSelectedUser(user);
-    setIsEditDialogOpen(true);
-  };
-
-  const handleUpgradeToVolunteer = (user: User) => {
-    console.log("Upgrading user to volunteer:", user.id);
-    // Implement upgrade logic
-  };
-
-  const handleDeleteUser = (user: User) => {
-    console.log("Deleting user:", user.id);
-    // Implement delete logic with confirmation
+  const handleRejectApplication = () => {
+    if (selectedApplication && rejectionReason.trim()) {
+      toast({
+        title: "Application rejected",
+        description: `${selectedApplication.name}'s application has been rejected.`,
+        variant: "destructive",
+      });
+      setIsApplicationReviewOpen(false);
+      setSelectedApplication(null);
+      setRejectionReason("");
+    }
   };
 
   return (
