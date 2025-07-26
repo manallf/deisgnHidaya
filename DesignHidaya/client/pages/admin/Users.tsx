@@ -141,6 +141,119 @@ export default function AdminUsers() {
       isActive: true,
       questionsAsked: 5,
     },
+    {
+      id: "6",
+      displayName: "Omar Ibrahim",
+      email: "omar.ibrahim@email.com",
+      role: "user",
+      country: "Egypt",
+      language: "Arabic",
+      joinedAt: "2024-04-12",
+      isActive: true,
+      questionsAsked: 16,
+    },
+    {
+      id: "7",
+      displayName: "Zainab Ahmed",
+      email: "zainab.ahmed@email.com",
+      role: "certified_volunteer",
+      country: "Morocco",
+      language: "Arabic",
+      joinedAt: "2024-02-28",
+      isActive: true,
+      questionsAsked: 9,
+      questionsAnswered: 156,
+      rating: 4.7,
+    },
+    {
+      id: "8",
+      displayName: "Abdullah Malik",
+      email: "abdullah.malik@email.com",
+      role: "user",
+      country: "Turkey",
+      language: "Turkish",
+      joinedAt: "2024-05-15",
+      isActive: false,
+      questionsAsked: 3,
+    },
+  ];
+
+  const volunteerApplications: VolunteerApplication[] = [
+    {
+      id: "app1",
+      name: "Yasmin Al-Rashid",
+      email: "yasmin.rashid@email.com",
+      country: "Jordan",
+      languages: ["Arabic", "English"],
+      bio: "Islamic studies graduate with 5 years teaching experience at local mosque.",
+      status: "pending",
+      appliedAt: "2024-06-20",
+      certificate: "islamic-studies-cert.pdf",
+      knowledgeAnswers: [
+        {
+          question: "What are the five pillars of Islam?",
+          answer: "The five pillars are: Shahada (declaration of faith), Salah (prayer), Zakat (charity), Sawm (fasting during Ramadan), and Hajj (pilgrimage to Mecca)."
+        },
+        {
+          question: "Explain the importance of Wudu in Islamic practice.",
+          answer: "Wudu is ritual purification required before prayers, involving washing specific parts of the body to achieve spiritual and physical cleanliness."
+        },
+        {
+          question: "What is the significance of the Quran in Islam?",
+          answer: "The Quran is the holy book of Islam, believed to be the direct word of Allah revealed to Prophet Muhammad (PBUH) through Angel Gabriel."
+        }
+      ],
+    },
+    {
+      id: "app2",
+      name: "Ibrahim Yusuf",
+      email: "ibrahim.yusuf@email.com",
+      country: "Nigeria",
+      languages: ["English", "Hausa"],
+      bio: "Community imam with expertise in Islamic jurisprudence and counseling.",
+      status: "pending",
+      appliedAt: "2024-06-18",
+      video: "application-video.mp4",
+      knowledgeAnswers: [
+        {
+          question: "What are the five pillars of Islam?",
+          answer: "Shahada, Salah, Zakat, Sawm, and Hajj - the fundamental acts of worship and faith in Islam."
+        },
+        {
+          question: "Explain the importance of Wudu in Islamic practice.",
+          answer: "Wudu is essential for ritual purity, required before prayer, and represents both physical and spiritual cleanliness."
+        },
+        {
+          question: "What is the significance of the Quran in Islam?",
+          answer: "The Quran is the final revelation from Allah, preserved in its original form, serving as guidance for all Muslims."
+        }
+      ],
+    },
+    {
+      id: "app3",
+      name: "Mariam Hassan",
+      email: "mariam.hassan@email.com",
+      country: "Bangladesh",
+      languages: ["Bengali", "English", "Arabic"],
+      bio: "Islamic scholar specializing in women's issues and family guidance in Islam.",
+      status: "approved",
+      appliedAt: "2024-06-10",
+      certificate: "islamic-certification.pdf",
+      knowledgeAnswers: [
+        {
+          question: "What are the five pillars of Islam?",
+          answer: "The five pillars form the foundation of Muslim life: Shahada, Salah, Zakat, Sawm, and Hajj."
+        },
+        {
+          question: "Explain the importance of Wudu in Islamic practice.",
+          answer: "Wudu is ritual ablution that purifies the body and soul, making one ready for prayer and worship."
+        },
+        {
+          question: "What is the significance of the Quran in Islam?",
+          answer: "The Quran is the literal word of Allah, revealed to guide humanity and preserved unchanged since revelation."
+        }
+      ],
+    },
   ];
 
   const filteredUsers = users.filter((user) => {
