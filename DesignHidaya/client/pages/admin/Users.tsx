@@ -52,14 +52,33 @@ interface User {
   rating?: number;
 }
 
+interface VolunteerApplication {
+  id: string;
+  name: string;
+  email: string;
+  country: string;
+  languages: string[];
+  bio: string;
+  status: "pending" | "approved" | "rejected";
+  appliedAt: string;
+  certificate?: string;
+  video?: string;
+  knowledgeAnswers: {
+    question: string;
+    answer: string;
+  }[];
+}
+
 export default function AdminUsers() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [roleFilter, setRoleFilter] = useState("all");
-  const [countryFilter, setCountryFilter] = useState("all");
-  const [languageFilter, setLanguageFilter] = useState("all");
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
+  const [selectedApplication, setSelectedApplication] = useState<VolunteerApplication | null>(null);
   const [isViewDialogOpen, setIsViewDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [isApplicationReviewOpen, setIsApplicationReviewOpen] = useState(false);
+  const [rejectionReason, setRejectionReason] = useState("");
+  const [currentView, setCurrentView] = useState<"users" | "volunteers" | "applications">("users");
+
+  const { toast } = useToast();
 
   // Mock data
   const users: User[] = [
