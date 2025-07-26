@@ -610,10 +610,8 @@ export default function AdminQuestions() {
           <CardContent className="flex items-center p-6">
             <Clock className="h-8 w-8 text-orange-600" />
             <div className="ml-4">
-              <p className="text-sm font-medium text-muted-foreground">Pending</p>
-              <p className="text-2xl font-bold text-islamic-green-800">
-                {questions.filter(q => !q.isAnswered).length}
-              </p>
+              <p className="text-sm font-medium text-muted-foreground">Total Answers</p>
+              <p className="text-2xl font-bold text-islamic-green-800">{answers.length}</p>
             </div>
           </CardContent>
         </Card>
@@ -621,168 +619,94 @@ export default function AdminQuestions() {
           <CardContent className="flex items-center p-6">
             <Flag className="h-8 w-8 text-red-600" />
             <div className="ml-4">
-              <p className="text-sm font-medium text-muted-foreground">Flagged</p>
+              <p className="text-sm font-medium text-muted-foreground">Flagged Content</p>
               <p className="text-2xl font-bold text-islamic-green-800">
-                {questions.filter(q => q.isFlagged).length}
+                {questions.filter(q => q.isFlagged).length + answers.filter(a => a.isFlagged).length}
               </p>
             </div>
           </CardContent>
         </Card>
       </div>
 
-      {/* Filters */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-islamic-green-800">Filter Questions</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="flex gap-4 flex-wrap">
-            <div className="flex-1 min-w-64">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                <Input
-                  placeholder="Search questions or users..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
-            </div>
-            <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-48">
-                <SelectValue placeholder="Filter by status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Questions</SelectItem>
-                <SelectItem value="answered">Answered</SelectItem>
-                <SelectItem value="unanswered">Unanswered</SelectItem>
-                <SelectItem value="flagged">Flagged</SelectItem>
-                <SelectItem value="public">Public</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-              <SelectTrigger className="w-48">
-                <SelectValue placeholder="Filter by category" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Categories</SelectItem>
-                <SelectItem value="Prayer">Prayer</SelectItem>
-                <SelectItem value="Fasting">Fasting</SelectItem>
-                <SelectItem value="Purification">Purification</SelectItem>
-                <SelectItem value="Lifestyle">Lifestyle</SelectItem>
-                <SelectItem value="Family">Family</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Questions Table */}
+      {/* Data Tables */}
       <Card>
         <CardHeader>
           <CardTitle className="text-islamic-green-800">
-            Questions ({filteredQuestions.length})
+            {currentView === "questions" && "All Questions"}
+            {currentView === "answers" && "All Answers"}
+            {currentView === "flagged" && "Flagged Content"}
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="rounded-md border">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Question</TableHead>
-                  <TableHead>User</TableHead>
-                  <TableHead>Category</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Engagement</TableHead>
-                  <TableHead>Created</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredQuestions.map((question) => (
-                  <TableRow key={question.id}>
-                    <TableCell className="max-w-md">
-                      <div className="space-y-1">
-                        <p className="font-medium line-clamp-2">{question.shortText}</p>
-                        <div className="flex gap-2">
-                          {getVisibilityBadge(question.isPublic)}
-                          <Badge variant="outline" className="text-xs">
-                            {question.language}
-                          </Badge>
-                        </div>
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-2">
-                        <Avatar className="h-6 w-6">
-                          <AvatarImage src="/placeholder.svg" />
-                          <AvatarFallback className="bg-islamic-green-100 text-islamic-green-700 text-xs">
-                            {question.user.name.split(' ').map(n => n[0]).join('')}
-                          </AvatarFallback>
-                        </Avatar>
-                        <span className="text-sm">{question.user.name}</span>
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant="outline">{question.category}</Badge>
-                    </TableCell>
-                    <TableCell>{getStatusBadge(question)}</TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                          <Heart className="h-3 w-3" />
-                          {question.likes}
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Share className="h-3 w-3" />
-                          {question.shares}
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Eye className="h-3 w-3" />
-                          {question.views}
-                        </div>
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      {new Date(question.createdAt).toLocaleDateString()}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" className="h-8 w-8 p-0">
-                            <MoreHorizontal className="h-4 w-4" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                          <DropdownMenuItem onClick={() => handleViewQuestion(question)}>
-                            <Eye className="mr-2 h-4 w-4" />
-                            View Details
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleEditQuestion(question)}>
-                            <Edit className="mr-2 h-4 w-4" />
-                            Edit Question
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleFlagQuestion(question)}>
-                            <Flag className="mr-2 h-4 w-4" />
-                            {question.isFlagged ? 'Unflag' : 'Flag'} Question
-                          </DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem 
-                            onClick={() => handleDeleteQuestion(question)}
-                            className="text-red-600"
-                          >
-                            <Trash2 className="mr-2 h-4 w-4" />
-                            Delete Question
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
+          {currentView === "questions" && (
+            <DataTable
+              data={questions}
+              columns={questionColumns}
+              searchPlaceholder="Search questions or users..."
+              searchKeys={["shortText", "user.name"]}
+              filters={questionFilters}
+              actions={questionActions}
+              pageSize={10}
+            />
+          )}
+
+          {currentView === "answers" && (
+            <DataTable
+              data={answers}
+              columns={answerColumns}
+              searchPlaceholder="Search answers or volunteers..."
+              searchKeys={["shortText", "volunteer.name", "questionText"]}
+              filters={answerFilters}
+              actions={answerActions}
+              pageSize={10}
+            />
+          )}
+
+          {currentView === "flagged" && (
+            <DataTable
+              data={[
+                ...questions.filter(q => q.isFlagged).map(q => ({ ...q, type: "question" })),
+                ...answers.filter(a => a.isFlagged).map(a => ({ ...a, type: "answer" }))
+              ]}
+              columns={[
+                {
+                  key: "type",
+                  label: "Type",
+                  render: (value) => <Badge variant="outline">{value}</Badge>,
+                },
+                ...questionColumns.slice(0, -1),
+              ]}
+              searchPlaceholder="Search flagged content..."
+              searchKeys={["shortText", "user.name", "volunteer.name"]}
+              filters={[]}
+              actions={[
+                {
+                  label: "View Details",
+                  icon: Eye,
+                  onClick: (item) => {
+                    if (item.type === "question") {
+                      setSelectedQuestion(item);
+                      setIsViewDialogOpen(true);
+                    } else {
+                      setSelectedAnswer(item);
+                      setIsAnswerViewOpen(true);
+                    }
+                  },
+                },
+                {
+                  label: "Remove Flag",
+                  icon: Flag,
+                  onClick: (item) => {
+                    toast({
+                      title: "Flag removed",
+                      description: `${item.type} has been unflagged.`,
+                    });
+                  },
+                },
+              ]}
+              pageSize={10}
+            />
+          )}
         </CardContent>
       </Card>
 
