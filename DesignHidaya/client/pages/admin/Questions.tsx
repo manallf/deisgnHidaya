@@ -70,12 +70,16 @@ interface Answer {
 }
 
 export default function AdminQuestions() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
-  const [categoryFilter, setCategoryFilter] = useState("all");
   const [selectedQuestion, setSelectedQuestion] = useState<Question | null>(null);
+  const [selectedAnswer, setSelectedAnswer] = useState<Answer | null>(null);
   const [isViewDialogOpen, setIsViewDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [isAnswerViewOpen, setIsAnswerViewOpen] = useState(false);
+  const [currentView, setCurrentView] = useState<"questions" | "answers" | "flagged">("questions");
+  const [editText, setEditText] = useState("");
+  const [editCategory, setEditCategory] = useState("");
+
+  const { toast } = useToast();
 
   // Mock data
   const questions: Question[] = [
