@@ -593,164 +593,60 @@ export default function AdminUsers() {
           <CardContent className="flex items-center p-6">
             <UsersIcon className="h-8 w-8 text-blue-600" />
             <div className="ml-4">
-              <p className="text-sm font-medium text-muted-foreground">Active Today</p>
+              <p className="text-sm font-medium text-muted-foreground">Pending Applications</p>
               <p className="text-2xl font-bold text-islamic-green-800">
-                {users.filter(u => u.isActive).length}
+                {volunteerApplications.filter(app => app.status === "pending").length}
               </p>
             </div>
           </CardContent>
         </Card>
       </div>
 
-      {/* Filters */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-islamic-green-800">Filter Users</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="flex gap-4 flex-wrap">
-            <div className="flex-1 min-w-64">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                <Input
-                  placeholder="Search by name or email..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
-            </div>
-            <Select value={roleFilter} onValueChange={setRoleFilter}>
-              <SelectTrigger className="w-48">
-                <SelectValue placeholder="Filter by role" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Roles</SelectItem>
-                <SelectItem value="user">Users</SelectItem>
-                <SelectItem value="certified_volunteer">Volunteers</SelectItem>
-                <SelectItem value="admin">Admins</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={countryFilter} onValueChange={setCountryFilter}>
-              <SelectTrigger className="w-48">
-                <SelectValue placeholder="Filter by country" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Countries</SelectItem>
-                <SelectItem value="Saudi Arabia">Saudi Arabia</SelectItem>
-                <SelectItem value="Pakistan">Pakistan</SelectItem>
-                <SelectItem value="United States">United States</SelectItem>
-                <SelectItem value="Lebanon">Lebanon</SelectItem>
-                <SelectItem value="Malaysia">Malaysia</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={languageFilter} onValueChange={setLanguageFilter}>
-              <SelectTrigger className="w-48">
-                <SelectValue placeholder="Filter by language" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Languages</SelectItem>
-                <SelectItem value="English">English</SelectItem>
-                <SelectItem value="Arabic">Arabic</SelectItem>
-                <SelectItem value="Urdu">Urdu</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Users Table */}
+      {/* Data Tables */}
       <Card>
         <CardHeader>
           <CardTitle className="text-islamic-green-800">
-            Users ({filteredUsers.length})
+            {currentView === "users" && "All Users"}
+            {currentView === "volunteers" && "Certified Volunteers"}
+            {currentView === "applications" && "Volunteer Applications"}
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="rounded-md border">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>User</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead>Country</TableHead>
-                  <TableHead>Language</TableHead>
-                  <TableHead>Joined</TableHead>
-                  <TableHead>Activity</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredUsers.map((user) => (
-                  <TableRow key={user.id}>
-                    <TableCell>
-                      <div className="flex items-center gap-3">
-                        <Avatar className="h-8 w-8">
-                          <AvatarImage src="/placeholder.svg" />
-                          <AvatarFallback className="bg-islamic-green-100 text-islamic-green-700">
-                            {user.displayName.split(' ').map(n => n[0]).join('')}
-                          </AvatarFallback>
-                        </Avatar>
-                        <div>
-                          <p className="font-medium">{user.displayName}</p>
-                          <p className="text-sm text-muted-foreground">{user.email}</p>
-                        </div>
-                      </div>
-                    </TableCell>
-                    <TableCell>{getRoleBadge(user.role)}</TableCell>
-                    <TableCell>{user.country}</TableCell>
-                    <TableCell>{user.language}</TableCell>
-                    <TableCell>{new Date(user.joinedAt).toLocaleDateString()}</TableCell>
-                    <TableCell>
-                      <div className="text-sm">
-                        <p>Questions: {user.questionsAsked}</p>
-                        {user.questionsAnswered && (
-                          <p className="text-green-600">Answers: {user.questionsAnswered}</p>
-                        )}
-                        {user.rating && (
-                          <p className="text-yellow-600">Rating: {user.rating}/5</p>
-                        )}
-                      </div>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" className="h-8 w-8 p-0">
-                            <MoreHorizontal className="h-4 w-4" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                          <DropdownMenuItem onClick={() => handleViewUser(user)}>
-                            <Eye className="mr-2 h-4 w-4" />
-                            View Details
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleEditUser(user)}>
-                            <Edit className="mr-2 h-4 w-4" />
-                            Edit User
-                          </DropdownMenuItem>
-                          {user.role === "user" && (
-                            <DropdownMenuItem onClick={() => handleUpgradeToVolunteer(user)}>
-                              <UserPlus className="mr-2 h-4 w-4" />
-                              Upgrade to Volunteer
-                            </DropdownMenuItem>
-                          )}
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem 
-                            onClick={() => handleDeleteUser(user)}
-                            className="text-red-600"
-                          >
-                            <Trash2 className="mr-2 h-4 w-4" />
-                            Delete User
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
+          {currentView === "users" && (
+            <DataTable
+              data={users}
+              columns={userColumns}
+              searchPlaceholder="Search by name or email..."
+              searchKeys={["displayName", "email"]}
+              filters={userFilters}
+              actions={userActions}
+              pageSize={10}
+            />
+          )}
+
+          {currentView === "volunteers" && (
+            <DataTable
+              data={users.filter(u => u.role === "certified_volunteer")}
+              columns={userColumns}
+              searchPlaceholder="Search volunteers..."
+              searchKeys={["displayName", "email"]}
+              filters={userFilters.filter(f => f.key !== "role")}
+              actions={userActions.filter(a => a.label !== "Upgrade to Volunteer")}
+              pageSize={10}
+            />
+          )}
+
+          {currentView === "applications" && (
+            <DataTable
+              data={volunteerApplications}
+              columns={applicationColumns}
+              searchPlaceholder="Search applications..."
+              searchKeys={["name", "email"]}
+              filters={applicationFilters}
+              actions={applicationActions}
+              pageSize={10}
+            />
+          )}
         </CardContent>
       </Card>
 
