@@ -528,6 +528,34 @@ export default function AdminUsers() {
         </div>
       </div>
 
+      {/* Navigation Tabs */}
+      <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg w-fit">
+        <Button
+          variant={currentView === "users" ? "default" : "ghost"}
+          size="sm"
+          onClick={() => setCurrentView("users")}
+          className={currentView === "users" ? "bg-islamic-green-600 hover:bg-islamic-green-700" : ""}
+        >
+          All Users
+        </Button>
+        <Button
+          variant={currentView === "volunteers" ? "default" : "ghost"}
+          size="sm"
+          onClick={() => setCurrentView("volunteers")}
+          className={currentView === "volunteers" ? "bg-islamic-green-600 hover:bg-islamic-green-700" : ""}
+        >
+          Volunteers
+        </Button>
+        <Button
+          variant={currentView === "applications" ? "default" : "ghost"}
+          size="sm"
+          onClick={() => setCurrentView("applications")}
+          className={currentView === "applications" ? "bg-islamic-green-600 hover:bg-islamic-green-700" : ""}
+        >
+          Applications ({volunteerApplications.filter(app => app.status === "pending").length})
+        </Button>
+      </div>
+
       {/* Stats Cards */}
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
