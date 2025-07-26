@@ -551,8 +551,36 @@ export default function AdminQuestions() {
           </p>
         </div>
         <Button size="sm" className="bg-islamic-green-600 hover:bg-islamic-green-700">
-          <MessageSquare className="h-4 w-4 mr-2" />
+          <BarChart3 className="h-4 w-4 mr-2" />
           View Analytics
+        </Button>
+      </div>
+
+      {/* Navigation Tabs */}
+      <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg w-fit">
+        <Button
+          variant={currentView === "questions" ? "default" : "ghost"}
+          size="sm"
+          onClick={() => setCurrentView("questions")}
+          className={currentView === "questions" ? "bg-islamic-green-600 hover:bg-islamic-green-700" : ""}
+        >
+          All Questions
+        </Button>
+        <Button
+          variant={currentView === "answers" ? "default" : "ghost"}
+          size="sm"
+          onClick={() => setCurrentView("answers")}
+          className={currentView === "answers" ? "bg-islamic-green-600 hover:bg-islamic-green-700" : ""}
+        >
+          Answers
+        </Button>
+        <Button
+          variant={currentView === "flagged" ? "default" : "ghost"}
+          size="sm"
+          onClick={() => setCurrentView("flagged")}
+          className={currentView === "flagged" ? "bg-islamic-green-600 hover:bg-islamic-green-700" : ""}
+        >
+          Flagged ({questions.filter(q => q.isFlagged).length + answers.filter(a => a.isFlagged).length})
         </Button>
       </div>
 
