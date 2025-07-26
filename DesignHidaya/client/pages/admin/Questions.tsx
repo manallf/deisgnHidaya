@@ -176,20 +176,333 @@ export default function AdminQuestions() {
     },
   ];
 
-  const filteredQuestions = questions.filter((question) => {
-    const matchesSearch = question.shortText.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         question.user.name.toLowerCase().includes(searchQuery.toLowerCase());
-    
-    let matchesStatus = true;
-    if (statusFilter === "answered") matchesStatus = question.isAnswered;
-    else if (statusFilter === "unanswered") matchesStatus = !question.isAnswered;
-    else if (statusFilter === "flagged") matchesStatus = question.isFlagged;
-    else if (statusFilter === "public") matchesStatus = question.isPublic;
-    
-    const matchesCategory = categoryFilter === "all" || question.category === categoryFilter;
+  // Mock answers data
+  const answers = [
+    {
+      id: "ans1",
+      text: "The five daily prayers are fundamental to Islamic practice. Fajr is before sunrise, Dhuhr at midday, Asr in the afternoon, Maghrib at sunset, and Isha at night. Each prayer has specific steps including ablution (wudu), facing Qibla, and following the prescribed movements and recitations.",
+      shortText: "Complete guide to the five daily prayers...",
+      volunteer: { name: "Ahmad Hassan", rating: 4.8 },
+      questionText: "How to perform the five daily prayers correctly?",
+      createdAt: "2024-06-20T11:00:00Z",
+      upvotes: 18,
+      language: "English",
+      isFlagged: false,
+      isHidden: false,
+    },
+    {
+      id: "ans2",
+      text: "Wudu involves washing specific parts of the body in order: hands, mouth, nose, face, arms, head, and feet. Start with the intention (niyyah) and say Bismillah.",
+      shortText: "Step-by-step wudu procedure...",
+      volunteer: { name: "Fatima Al-Zahra", rating: 4.6 },
+      questionText: "What is the correct way to perform wudu?",
+      createdAt: "2024-06-19T16:15:00Z",
+      upvotes: 25,
+      language: "English",
+      isFlagged: false,
+      isHidden: false,
+    },
+    {
+      id: "ans3",
+      text: "Music in Islam is a complex topic with different scholarly opinions. Generally, vocals without instruments (nasheed) are more widely accepted.",
+      shortText: "Islamic perspective on music and nasheed...",
+      volunteer: { name: "Muhammad Khan", rating: 4.7 },
+      questionText: "Is music haram in Islam?",
+      createdAt: "2024-06-18T21:00:00Z",
+      upvotes: 8,
+      language: "English",
+      isFlagged: true,
+      isHidden: false,
+    },
+  ];
 
-    return matchesSearch && matchesStatus && matchesCategory;
-  });
+  // Table configurations
+  const questionColumns: Column[] = [
+    {
+      key: "shortText",
+      label: "Question",
+      sortable: true,
+      render: (value, row) => (
+        <div className="max-w-md space-y-1">
+          <p className="font-medium line-clamp-2">{value}</p>
+          <div className="flex gap-2">
+            <StatusBadge
+              status={row.isPublic ? "Public" : "Private"}
+              variant={row.isPublic ? "default" : "warning"}
+            />
+            <Badge variant="outline" className="text-xs">
+              {row.language}
+            </Badge>
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: "user",
+      label: "User",
+      render: (value) => (
+        <div className="flex items-center gap-2">
+          <Avatar className="h-6 w-6">
+            <AvatarImage src="/placeholder.svg" />
+            <AvatarFallback className="bg-islamic-green-100 text-islamic-green-700 text-xs">
+              {value.name.split(' ').map((n: string) => n[0]).join('')}
+            </AvatarFallback>
+          </Avatar>
+          <span className="text-sm">{value.name}</span>
+        </div>
+      ),
+    },
+    {
+      key: "category",
+      label: "Category",
+      sortable: true,
+      render: (value) => <Badge variant="outline">{value}</Badge>,
+    },
+    {
+      key: "status",
+      label: "Status",
+      render: (value, row) => {
+        if (row.isFlagged) return <StatusBadge status="Flagged" variant="destructive" />;
+        if (row.isAnswered) return <StatusBadge status="Answered" variant="success" />;
+        return <StatusBadge status="Pending" variant="warning" />;
+      },
+    },
+    {
+      key: "engagement",
+      label: "Engagement",
+      render: (value, row) => (
+        <div className="flex items-center gap-4 text-sm text-muted-foreground">
+          <div className="flex items-center gap-1">
+            <Heart className="h-3 w-3" />
+            {row.likes}
+          </div>
+          <div className="flex items-center gap-1">
+            <Share className="h-3 w-3" />
+            {row.shares}
+          </div>
+          <div className="flex items-center gap-1">
+            <Eye className="h-3 w-3" />
+            {row.views}
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: "createdAt",
+      label: "Created",
+      sortable: true,
+      render: (value) => new Date(value).toLocaleDateString(),
+    },
+  ];
+
+  const answerColumns: Column[] = [
+    {
+      key: "shortText",
+      label: "Answer",
+      render: (value, row) => (
+        <div className="max-w-md space-y-1">
+          <p className="font-medium line-clamp-2">{value}</p>
+          <p className="text-xs text-muted-foreground line-clamp-1">
+            Re: {row.questionText}
+          </p>
+        </div>
+      ),
+    },
+    {
+      key: "volunteer",
+      label: "Volunteer",
+      render: (value) => (
+        <div className="flex items-center gap-2">
+          <Avatar className="h-6 w-6">
+            <AvatarImage src="/placeholder.svg" />
+            <AvatarFallback className="bg-green-100 text-green-700 text-xs">
+              {value.name.split(' ').map((n: string) => n[0]).join('')}
+            </AvatarFallback>
+          </Avatar>
+          <div>
+            <p className="text-sm font-medium">{value.name}</p>
+            <div className="flex items-center gap-1">
+              <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
+              <span className="text-xs text-muted-foreground">{value.rating}/5</span>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: "upvotes",
+      label: "Upvotes",
+      sortable: true,
+      render: (value) => (
+        <div className="flex items-center gap-1">
+          <CheckCircle className="h-4 w-4 text-green-600" />
+          <span>{value}</span>
+        </div>
+      ),
+    },
+    {
+      key: "language",
+      label: "Language",
+      render: (value) => <Badge variant="outline">{value}</Badge>,
+    },
+    {
+      key: "status",
+      label: "Status",
+      render: (value, row) => {
+        if (row.isFlagged) return <StatusBadge status="Flagged" variant="destructive" />;
+        if (row.isHidden) return <StatusBadge status="Hidden" variant="warning" />;
+        return <StatusBadge status="Active" variant="success" />;
+      },
+    },
+    {
+      key: "createdAt",
+      label: "Created",
+      sortable: true,
+      render: (value) => new Date(value).toLocaleDateString(),
+    },
+  ];
+
+  const questionFilters: FilterOption[] = [
+    {
+      key: "category",
+      label: "Category",
+      options: [
+        { value: "Prayer", label: "Prayer" },
+        { value: "Fasting", label: "Fasting" },
+        { value: "Purification", label: "Purification" },
+        { value: "Lifestyle", label: "Lifestyle" },
+        { value: "Family", label: "Family" },
+      ],
+    },
+    {
+      key: "isPublic",
+      label: "Visibility",
+      options: [
+        { value: "true", label: "Public" },
+        { value: "false", label: "Private" },
+      ],
+    },
+    {
+      key: "language",
+      label: "Language",
+      options: [
+        { value: "English", label: "English" },
+        { value: "Arabic", label: "Arabic" },
+        { value: "Urdu", label: "Urdu" },
+      ],
+    },
+  ];
+
+  const answerFilters: FilterOption[] = [
+    {
+      key: "language",
+      label: "Language",
+      options: [
+        { value: "English", label: "English" },
+        { value: "Arabic", label: "Arabic" },
+        { value: "Urdu", label: "Urdu" },
+      ],
+    },
+  ];
+
+  const questionActions: Action[] = [
+    {
+      label: "View Details",
+      icon: Eye,
+      onClick: (question) => {
+        setSelectedQuestion(question);
+        setIsViewDialogOpen(true);
+      },
+    },
+    {
+      label: "Edit Question",
+      icon: Edit,
+      onClick: (question) => {
+        setSelectedQuestion(question);
+        setEditText(question.text);
+        setEditCategory(question.category);
+        setIsEditDialogOpen(true);
+      },
+    },
+    {
+      label: "Flag Question",
+      icon: Flag,
+      onClick: (question) => {
+        toast({
+          title: "Question flagged",
+          description: `Question has been ${question.isFlagged ? "unflagged" : "flagged"}.`,
+        });
+      },
+    },
+    {
+      label: "Delete Question",
+      icon: Trash2,
+      onClick: (question) => {
+        toast({
+          title: "Question deleted",
+          description: "Question has been permanently removed.",
+          variant: "destructive",
+        });
+      },
+      variant: "destructive",
+    },
+  ];
+
+  const answerActions: Action[] = [
+    {
+      label: "View Full Answer",
+      icon: Eye,
+      onClick: (answer) => {
+        setSelectedAnswer(answer);
+        setIsAnswerViewOpen(true);
+      },
+    },
+    {
+      label: "Edit Answer",
+      icon: Edit,
+      onClick: (answer) => {
+        toast({
+          title: "Editing answer",
+          description: "Answer editing functionality would be implemented here.",
+        });
+      },
+    },
+    {
+      label: "Hide Answer",
+      icon: XCircle,
+      onClick: (answer) => {
+        toast({
+          title: "Answer hidden",
+          description: "Answer has been hidden from public view.",
+        });
+      },
+    },
+    {
+      label: "Delete Answer",
+      icon: Trash2,
+      onClick: (answer) => {
+        toast({
+          title: "Answer deleted",
+          description: "Answer has been permanently removed.",
+          variant: "destructive",
+        });
+      },
+      variant: "destructive",
+    },
+  ];
+
+  const handleSaveEdit = () => {
+    if (selectedQuestion && editText.trim()) {
+      toast({
+        title: "Question updated",
+        description: "Question has been successfully updated.",
+      });
+      setIsEditDialogOpen(false);
+      setSelectedQuestion(null);
+      setEditText("");
+      setEditCategory("");
+    }
+  };
 
   const getStatusBadge = (question: Question) => {
     if (question.isFlagged) {
