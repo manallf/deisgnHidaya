@@ -533,16 +533,16 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
   }
 
   Widget _buildSearchAndFilters(bool isMobile) {
-    return Column(
+    return Row(
       children: [
         // Search Bar
-        Container(
-          margin: const EdgeInsets.only(bottom: 16),
+        Expanded(
+          flex: 2,
           child: TextField(
             onChanged: (value) => setState(() => _searchQuery = value),
             decoration: InputDecoration(
-              hintText: 'Search questions, answers, or users...',
-              prefixIcon: const Icon(Icons.search),
+              hintText: 'Search questions or users...',
+              prefixIcon: const Icon(Icons.search, color: Color(0xFF6B7280)),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
                 borderSide: const BorderSide(color: Color(0xFFD1D5DB)),
@@ -553,32 +553,46 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide(color: islamicGreen),
+                borderSide: BorderSide(color: islamicGreen600),
               ),
               filled: true,
               fillColor: Colors.white,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
             ),
           ),
         ),
+        const SizedBox(width: 16),
         // Filters
-        if (isMobile)
-          Column(
-            children: [
-              _buildFilterDropdown('Category', _selectedCategory, ['All', 'Prayer', 'Fasting', 'Purification', 'Lifestyle', 'Family'], (value) => setState(() => _selectedCategory = value!)),
-              const SizedBox(height: 8),
-              _buildFilterDropdown('Language', _selectedLanguage, ['All', 'English', 'Arabic', 'Urdu'], (value) => setState(() => _selectedLanguage = value!)),
-            ],
-          )
-        else
-          Row(
-            children: [
-              Expanded(child: _buildFilterDropdown('Category', _selectedCategory, ['All', 'Prayer', 'Fasting', 'Purification', 'Lifestyle', 'Family'], (value) => setState(() => _selectedCategory = value!))),
-              const SizedBox(width: 16),
-              Expanded(child: _buildFilterDropdown('Language', _selectedLanguage, ['All', 'English', 'Arabic', 'Urdu'], (value) => setState(() => _selectedLanguage = value!))),
-              const Spacer(),
-            ],
-          ),
+        _buildFilterButton('All Category', Icons.filter_list),
+        const SizedBox(width: 8),
+        _buildFilterButton('All Visibility', Icons.filter_list),
+        const SizedBox(width: 8),
+        _buildFilterButton('All Language', Icons.filter_list),
       ],
+    );
+  }
+
+  Widget _buildFilterButton(String text, IconData icon) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        border: Border.all(color: const Color(0xFFD1D5DB)),
+        borderRadius: BorderRadius.circular(8),
+        color: Colors.white,
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 16, color: const Color(0xFF6B7280)),
+          const SizedBox(width: 8),
+          Text(
+            text,
+            style: const TextStyle(
+              fontSize: 14,
+              color: Color(0xFF374151),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
