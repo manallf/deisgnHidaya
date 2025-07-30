@@ -638,112 +638,87 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
     );
   }
 
-  Widget _buildQuestionsTab(bool isMobile) {
+  Widget _buildCurrentTabContent(bool isMobile) {
     return Column(
       children: [
+        // Results info
         Container(
-          padding: const EdgeInsets.all(16),
-          decoration: const BoxDecoration(
-            border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
               Text(
-                'All Questions',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: islamicGreenDark,
+                'Showing 1 to ${_getCurrentData().length} of ${_getCurrentData().length} results',
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: Color(0xFF6B7280),
                 ),
               ),
             ],
           ),
         ),
-        Expanded(
-          child: ListView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: _filteredQuestions.length,
-            itemBuilder: (context, index) {
-              final question = _filteredQuestions[index];
-              return _buildQuestionCard(question, isMobile);
-            },
-          ),
-        ),
-      ],
-    );
-  }
 
-  Widget _buildAnswersTab(bool isMobile) {
-    return Column(
-      children: [
+        // Table Header
         Container(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: const BoxDecoration(
             border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
           ),
-          child: Row(
-            children: [
-              Text(
-                'All Answers',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: islamicGreenDark,
-                ),
-              ),
-            ],
-          ),
+          child: _buildTableHeader(),
         ),
-        Expanded(
-          child: ListView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: _filteredAnswers.length,
-            itemBuilder: (context, index) {
-              final answer = _filteredAnswers[index];
-              return _buildAnswerCard(answer, isMobile);
-            },
-          ),
-        ),
-      ],
-    );
-  }
 
-  Widget _buildFlaggedTab(bool isMobile) {
-    return Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: const BoxDecoration(
-            border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
-          ),
-          child: Row(
-            children: [
-              Text(
-                'Flagged Content',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: islamicGreenDark,
-                ),
-              ),
-            ],
-          ),
-        ),
+        // Table Content
         Expanded(
           child: ListView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: _flaggedContent.length,
+            itemCount: _getCurrentData().length,
             itemBuilder: (context, index) {
-              final item = _flaggedContent[index];
-              if (item['type'] == 'question') {
-                return _buildQuestionCard(item['data'], isMobile, showFlaggedBadge: true);
+              if (_tabController.index == 0) {
+                return _buildQuestionRow(_filteredQuestions[index], index);
+              } else if (_tabController.index == 1) {
+                return _buildAnswerRow(_filteredAnswers[index], index);
               } else {
-                return _buildAnswerCard(item['data'], isMobile, showFlaggedBadge: true);
+                final item = _flaggedContent[index];
+                if (item['type'] == 'question') {
+                  return _buildQuestionRow(item['data'], index, showFlaggedBadge: true);
+                } else {
+                  return _buildAnswerRow(item['data'], index, showFlaggedBadge: true);
+                }
               }
             },
           ),
         ),
       ],
+    );
+  }
+
+  List<dynamic> _getCurrentData() {
+    if (_tabController.index == 0) return _filteredQuestions;
+    if (_tabController.index == 1) return _filteredAnswers;
+    return _flaggedContent;
+  }
+
+  Widget _buildTableHeader() {
+    return Row(
+      children: [
+        Expanded(flex: 3, child: _buildHeaderCell('Question')),
+        Expanded(flex: 2, child: _buildHeaderCell('User')),
+        Expanded(flex: 1, child: _buildHeaderCell('Category')),
+        Expanded(flex: 1, child: _buildHeaderCell('Status')),
+        Expanded(flex: 2, child: _buildHeaderCell('Engagement')),
+        Expanded(flex: 1, child: _buildHeaderCell('Created')),
+        const SizedBox(width: 40), // Actions column
+      ],
+    );
+  }
+
+  Widget _buildHeaderCell(String text) {
+    return Text(
+      text,
+      style: const TextStyle(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        color: Color(0xFF6B7280),
+        letterSpacing: 0.5,
+      ),
     );
   }
 
