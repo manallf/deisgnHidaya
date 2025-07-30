@@ -489,17 +489,11 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
 
   Widget _buildStatCard(Map<String, dynamic> stat) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        border: Border.all(color: const Color(0xFFE5E7EB)),
       ),
       child: Row(
         children: [
@@ -508,7 +502,7 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
             size: 32,
             color: stat['color'],
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -516,7 +510,7 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
                 Text(
                   stat['title'],
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     color: Color(0xFF6B7280),
                     fontWeight: FontWeight.w500,
                   ),
@@ -525,9 +519,9 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
                 Text(
                   stat['value'],
                   style: TextStyle(
-                    fontSize: 24,
+                    fontSize: 30,
                     fontWeight: FontWeight.bold,
-                    color: islamicGreenDark,
+                    color: islamicGreen800,
                   ),
                 ),
               ],
