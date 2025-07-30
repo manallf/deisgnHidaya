@@ -1491,7 +1491,7 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
                         _showEditQuestionDialog(question);
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: islamicGreen,
+                        backgroundColor: islamicGreen600,
                         foregroundColor: Colors.white,
                       ),
                       child: const Text('Edit Question'),
@@ -1662,7 +1662,7 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
                     ElevatedButton(
                       onPressed: () => _showSnackbar('Edit answer functionality would be implemented here'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: islamicGreen,
+                        backgroundColor: islamicGreen600,
                         foregroundColor: Colors.white,
                       ),
                       child: const Text('Edit Answer'),
@@ -1781,7 +1781,7 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
                         _showSnackbar('Question updated successfully');
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: islamicGreen,
+                        backgroundColor: islamicGreen600,
                         foregroundColor: Colors.white,
                       ),
                       child: const Text('Save Changes'),
@@ -1827,7 +1827,7 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: islamicGreen,
+        backgroundColor: islamicGreen600,
       ),
     );
   }
