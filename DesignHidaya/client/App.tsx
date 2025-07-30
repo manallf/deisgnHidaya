@@ -235,6 +235,14 @@ const App = () => (
               </AdminLayout>
             }
           />
+          <Route
+            path="/admin/questions-management"
+            element={
+              <AdminLayout>
+                <QuestionsManagement />
+              </AdminLayout>
+            }
+          />
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
