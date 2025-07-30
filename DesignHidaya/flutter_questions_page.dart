@@ -1265,17 +1265,17 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
 
   Widget _buildBadge(String text, Color color, {bool outlined = false}) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: outlined ? Colors.transparent : color.withOpacity(0.1),
-        border: outlined ? Border.all(color: color.withOpacity(0.3)) : null,
-        borderRadius: BorderRadius.circular(4),
+        border: outlined ? Border.all(color: const Color(0xFFD1D5DB)) : null,
+        borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
         text,
         style: TextStyle(
-          color: outlined ? color : color.withOpacity(0.8),
-          fontSize: 10,
+          color: outlined ? const Color(0xFF6B7280) : color,
+          fontSize: 12,
           fontWeight: FontWeight.w500,
         ),
       ),
