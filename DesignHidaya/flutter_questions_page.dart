@@ -1382,11 +1382,11 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
                         children: [
                           CircleAvatar(
                             radius: 20,
-                            backgroundColor: islamicGreen.withOpacity(0.1),
+                            backgroundColor: islamicGreen100,
                             child: Text(
                               question.user.name.split(' ').map((n) => n[0]).join(''),
                               style: TextStyle(
-                                color: islamicGreen,
+                                color: islamicGreen600,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
