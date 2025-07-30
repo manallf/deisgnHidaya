@@ -722,6 +722,297 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
     );
   }
 
+  Widget _buildQuestionRow(Question question, int index, {bool showFlaggedBadge = false}) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: index % 2 == 0 ? Colors.white : const Color(0xFFFAFAFA),
+        border: const Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+      ),
+      child: InkWell(
+        onTap: () => _showQuestionDetails(question),
+        child: Row(
+          children: [
+            // Question Column
+            Expanded(
+              flex: 3,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    question.shortText,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 14,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      _buildBadge(question.isPublic ? 'Public' : 'Private',
+                                 question.isPublic ? islamicGreen600 : Colors.grey),
+                      const SizedBox(width: 8),
+                      _buildBadge(question.language, Colors.purple, outlined: true),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            // User Column
+            Expanded(
+              flex: 2,
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 12,
+                    backgroundColor: islamicGreen100,
+                    child: Text(
+                      question.user.name.split(' ').map((n) => n[0]).join(''),
+                      style: TextStyle(
+                        color: islamicGreen600,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      question.user.name,
+                      style: const TextStyle(fontSize: 14),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // Category Column
+            Expanded(
+              flex: 1,
+              child: _buildBadge(question.category, Colors.blue, outlined: true),
+            ),
+
+            // Status Column
+            Expanded(
+              flex: 1,
+              child: _buildStatusBadge(question),
+            ),
+
+            // Engagement Column
+            Expanded(
+              flex: 2,
+              child: Row(
+                children: [
+                  _buildEngagementStat(Icons.favorite_outline, question.likes),
+                  const SizedBox(width: 12),
+                  _buildEngagementStat(Icons.share_outlined, question.shares),
+                  const SizedBox(width: 12),
+                  _buildEngagementStat(Icons.visibility_outlined, question.views),
+                ],
+              ),
+            ),
+
+            // Created Column
+            Expanded(
+              flex: 1,
+              child: Text(
+                _formatDate(question.createdAt),
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: Color(0xFF6B7280),
+                ),
+              ),
+            ),
+
+            // Actions
+            PopupMenuButton<String>(
+              onSelected: (value) => _handleQuestionAction(value, question),
+              itemBuilder: (context) => [
+                const PopupMenuItem(value: 'view', child: Text('View Details')),
+                const PopupMenuItem(value: 'edit', child: Text('Edit Question')),
+                const PopupMenuItem(value: 'flag', child: Text('Flag/Unflag')),
+                const PopupMenuItem(value: 'delete', child: Text('Delete')),
+              ],
+              child: const Icon(Icons.more_vert, color: Color(0xFF6B7280)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAnswerRow(Answer answer, int index, {bool showFlaggedBadge = false}) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: index % 2 == 0 ? Colors.white : const Color(0xFFFAFAFA),
+        border: const Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+      ),
+      child: InkWell(
+        onTap: () => _showAnswerDetails(answer),
+        child: Row(
+          children: [
+            // Answer Column
+            Expanded(
+              flex: 3,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    answer.shortText,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 14,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Re: ${answer.questionText}',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFF6B7280),
+                      fontStyle: FontStyle.italic,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+
+            // Volunteer Column
+            Expanded(
+              flex: 2,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 12,
+                        backgroundColor: Colors.green.withOpacity(0.1),
+                        child: Text(
+                          answer.volunteer.name.split(' ').map((n) => n[0]).join(''),
+                          style: const TextStyle(
+                            color: Colors.green,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          answer.volunteer.name,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 14,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 2),
+                  Row(
+                    children: [
+                      const Icon(Icons.star, color: Colors.amber, size: 12),
+                      const SizedBox(width: 2),
+                      Text(
+                        '${answer.volunteer.rating}/5',
+                        style: const TextStyle(
+                          color: Color(0xFF6B7280),
+                          fontSize: 10,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            // Upvotes Column
+            Expanded(
+              flex: 1,
+              child: Row(
+                children: [
+                  const Icon(Icons.thumb_up_outlined, size: 16, color: Colors.green),
+                  const SizedBox(width: 4),
+                  Text(
+                    '${answer.upvotes}',
+                    style: const TextStyle(fontSize: 14),
+                  ),
+                ],
+              ),
+            ),
+
+            // Language Column
+            Expanded(
+              flex: 1,
+              child: _buildBadge(answer.language, Colors.purple, outlined: true),
+            ),
+
+            // Status Column
+            Expanded(
+              flex: 2,
+              child: _buildAnswerStatusBadge(answer),
+            ),
+
+            // Created Column
+            Expanded(
+              flex: 1,
+              child: Text(
+                _formatDate(answer.createdAt),
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: Color(0xFF6B7280),
+                ),
+              ),
+            ),
+
+            // Actions
+            PopupMenuButton<String>(
+              onSelected: (value) => _handleAnswerAction(value, answer),
+              itemBuilder: (context) => [
+                const PopupMenuItem(value: 'view', child: Text('View Full Answer')),
+                const PopupMenuItem(value: 'edit', child: Text('Edit Answer')),
+                const PopupMenuItem(value: 'hide', child: Text('Hide Answer')),
+                const PopupMenuItem(value: 'delete', child: Text('Delete')),
+              ],
+              child: const Icon(Icons.more_vert, color: Color(0xFF6B7280)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStatusBadge(Question question) {
+    if (question.isFlagged) {
+      return _buildBadge('Flagged', Colors.red);
+    } else if (question.isAnswered) {
+      return _buildBadge('Answered', Colors.green);
+    } else {
+      return _buildBadge('Pending', Colors.orange);
+    }
+  }
+
+  Widget _buildAnswerStatusBadge(Answer answer) {
+    if (answer.isFlagged) {
+      return _buildBadge('Flagged', Colors.red);
+    } else if (answer.isHidden) {
+      return _buildBadge('Hidden', Colors.orange);
+    } else {
+      return _buildBadge('Active', Colors.green);
+    }
+  }
+
   Widget _buildQuestionCard(Question question, bool isMobile, {bool showFlaggedBadge = false}) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
