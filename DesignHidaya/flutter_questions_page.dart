@@ -1434,7 +1434,7 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
-                            color: islamicGreenDark,
+                            color: islamicGreen800,
                           ),
                         ),
                         const SizedBox(height: 12),
