@@ -299,123 +299,126 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
     return Scaffold(
       backgroundColor: islamicCream,
       body: SafeArea(
-        child: Column(
-          children: [
-            // Header
-            Container(
-              padding: EdgeInsets.all(isMobile ? 16 : 24),
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Header
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                      Text(
+                        'Questions & Answers',
+                        style: TextStyle(
+                          fontSize: 30,
+                          fontWeight: FontWeight.bold,
+                          color: islamicGreen800,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Manage questions, answers, and moderate content',
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: islamicGreen600,
+                        ),
+                      ),
+                    ],
+                  ),
+                  ElevatedButton.icon(
+                    onPressed: () {},
+                    icon: const Icon(Icons.bar_chart, size: 16),
+                    label: const Text('View Analytics'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: islamicGreen600,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
+
+              // Tab Navigation
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF3F4F6),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _buildTabButton('All Questions', 0),
+                    _buildTabButton('Answers', 1),
+                    _buildTabButton('Flagged (${_flaggedContent.length})', 2),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              // Stats Cards
+              _buildStatsCards(isMobile),
+              const SizedBox(height: 24),
+
+              // Content Card
+              Expanded(
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 4,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    children: [
+                      // Section Header
+                      Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: const BoxDecoration(
+                          border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+                        ),
+                        child: Row(
                           children: [
                             Text(
-                              'Questions & Answers',
+                              _tabController.index == 0 ? 'All Questions' :
+                              _tabController.index == 1 ? 'All Answers' : 'Flagged Content',
                               style: TextStyle(
-                                fontSize: isMobile ? 24 : 32,
-                                fontWeight: FontWeight.bold,
-                                color: islamicGreenDark,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              'Manage questions, answers, and moderate content',
-                              style: TextStyle(
-                                fontSize: isMobile ? 14 : 16,
-                                color: islamicGreen,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                                color: islamicGreen800,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      if (!isMobile)
-                        ElevatedButton.icon(
-                          onPressed: () {},
-                          icon: const Icon(Icons.bar_chart, size: 16),
-                          label: const Text('View Analytics'),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: islamicGreen,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                          ),
-                        ),
+
+                      // Search and Filters
+                      Container(
+                        padding: const EdgeInsets.all(16),
+                        child: _buildSearchAndFilters(isMobile),
+                      ),
+
+                      // Table Content
+                      Expanded(
+                        child: _buildCurrentTabContent(isMobile),
+                      ),
                     ],
                   ),
-                  const SizedBox(height: 16),
-                  // Tab Navigation
-                  Container(
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF3F4F6),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: TabBar(
-                      controller: _tabController,
-                      indicatorSize: TabBarIndicatorSize.tab,
-                      indicator: BoxDecoration(
-                        color: islamicGreen,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      labelColor: Colors.white,
-                      unselectedLabelColor: const Color(0xFF6B7280),
-                      dividerColor: Colors.transparent,
-                      tabs: [
-                        Tab(text: 'All Questions'),
-                        Tab(text: 'Answers'),
-                        Tab(text: 'Flagged (${_flaggedContent.length})'),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            // Stats Cards
-            Container(
-              padding: EdgeInsets.all(isMobile ? 16 : 24),
-              child: _buildStatsCards(isMobile),
-            ),
-
-            // Search and Filters
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: isMobile ? 16 : 24),
-              child: _buildSearchAndFilters(isMobile),
-            ),
-
-            // Content
-            Expanded(
-              child: Container(
-                margin: EdgeInsets.all(isMobile ? 16 : 24),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(8),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
-                      blurRadius: 4,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: TabBarView(
-                  controller: _tabController,
-                  children: [
-                    _buildQuestionsTab(isMobile),
-                    _buildAnswersTab(isMobile),
-                    _buildFlaggedTab(isMobile),
-                  ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
