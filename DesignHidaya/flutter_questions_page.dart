@@ -424,13 +424,35 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
     );
   }
 
+  Widget _buildTabButton(String text, int index) {
+    final isSelected = _tabController.index == index;
+    return GestureDetector(
+      onTap: () => setState(() => _tabController.index = index),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? islamicGreen600 : Colors.transparent,
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: Text(
+          text,
+          style: TextStyle(
+            color: isSelected ? Colors.white : const Color(0xFF6B7280),
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildStatsCards(bool isMobile) {
     final stats = [
       {
         'title': 'Total Questions',
         'value': _questions.length.toString(),
-        'icon': Icons.help_outline,
-        'color': islamicGreen,
+        'icon': Icons.chat_bubble_outline,
+        'color': islamicGreen600,
       },
       {
         'title': 'Answered',
@@ -452,35 +474,16 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
       },
     ];
 
-    if (isMobile) {
-      return Column(
-        children: [
-          Row(
-            children: [
-              Expanded(child: _buildStatCard(stats[0])),
-              const SizedBox(width: 8),
-              Expanded(child: _buildStatCard(stats[1])),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(child: _buildStatCard(stats[2])),
-              const SizedBox(width: 8),
-              Expanded(child: _buildStatCard(stats[3])),
-            ],
-          ),
-        ],
-      );
-    }
-
     return Row(
-      children: stats.map((stat) => Expanded(
-        child: Container(
-          margin: const EdgeInsets.only(right: 16),
-          child: _buildStatCard(stat),
-        ),
-      )).toList(),
+      children: stats.asMap().entries.map((entry) {
+        final stat = entry.value;
+        return Expanded(
+          child: Container(
+            margin: EdgeInsets.only(right: entry.key < stats.length - 1 ? 16 : 0),
+            child: _buildStatCard(stat),
+          ),
+        );
+      }).toList(),
     );
   }
 
