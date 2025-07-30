@@ -1,0 +1,1592 @@
+import 'package:flutter/material.dart';
+
+class Question {
+  final String id;
+  final String text;
+  final String shortText;
+  final User user;
+  final DateTime createdAt;
+  final bool isPublic;
+  final bool isFlagged;
+  final bool isAnswered;
+  final String category;
+  final String language;
+  final int likes;
+  final int shares;
+  final int views;
+  final List<Answer> answers;
+
+  Question({
+    required this.id,
+    required this.text,
+    required this.shortText,
+    required this.user,
+    required this.createdAt,
+    required this.isPublic,
+    required this.isFlagged,
+    required this.isAnswered,
+    required this.category,
+    required this.language,
+    required this.likes,
+    required this.shares,
+    required this.views,
+    required this.answers,
+  });
+}
+
+class Answer {
+  final String id;
+  final String text;
+  final String shortText;
+  final Volunteer volunteer;
+  final String questionText;
+  final DateTime createdAt;
+  final int upvotes;
+  final String language;
+  final bool isFlagged;
+  final bool isHidden;
+  final bool isTopAnswer;
+
+  Answer({
+    required this.id,
+    required this.text,
+    required this.shortText,
+    required this.volunteer,
+    required this.questionText,
+    required this.createdAt,
+    required this.upvotes,
+    required this.language,
+    required this.isFlagged,
+    required this.isHidden,
+    this.isTopAnswer = false,
+  });
+}
+
+class User {
+  final String name;
+  final String? avatar;
+
+  User({required this.name, this.avatar});
+}
+
+class Volunteer {
+  final String name;
+  final double rating;
+
+  Volunteer({required this.name, required this.rating});
+}
+
+class QuestionsAdminPage extends StatefulWidget {
+  const QuestionsAdminPage({Key? key}) : super(key: key);
+
+  @override
+  State<QuestionsAdminPage> createState() => _QuestionsAdminPageState();
+}
+
+class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProviderStateMixin {
+  late TabController _tabController;
+  String _searchQuery = '';
+  String _selectedCategory = 'All';
+  String _selectedLanguage = 'All';
+  Question? _selectedQuestion;
+  Answer? _selectedAnswer;
+
+  // Islamic Color Palette
+  static const Color islamicGreen = Color(0xFF0D7377);
+  static const Color islamicGreenLight = Color(0xFF14A085);
+  static const Color islamicGold = Color(0xFFD4AF37);
+  static const Color islamicCream = Color(0xFFFDF6E3);
+  static const Color islamicGreenDark = Color(0xFF0A5A5D);
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 3, vsync: this);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  // Mock data
+  final List<Question> _questions = [
+    Question(
+      id: '1',
+      text: "I'm new to Islam and want to understand the five daily prayers. Can someone explain when exactly I should pray each prayer and what are the key steps I need to follow? I've read about Fajr, Dhuhr, Asr, Maghrib, and Isha but I'm confused about the timing.",
+      shortText: 'How to perform the five daily prayers correctly?',
+      user: User(name: 'Sarah Johnson'),
+      createdAt: DateTime.parse('2024-06-20T10:30:00Z'),
+      isPublic: true,
+      isFlagged: false,
+      isAnswered: true,
+      category: 'Prayer',
+      language: 'English',
+      likes: 24,
+      shares: 8,
+      views: 156,
+      answers: [
+        Answer(
+          id: 'a1',
+          text: 'The five daily prayers are fundamental to Islamic practice. Fajr is before sunrise, Dhuhr at midday, Asr in the afternoon, Maghrib at sunset, and Isha at night. Each prayer has specific steps including ablution (wudu), facing Qibla, and following the prescribed movements and recitations.',
+          shortText: 'Complete guide to the five daily prayers...',
+          volunteer: Volunteer(name: 'Ahmad Hassan', rating: 4.8),
+          questionText: 'How to perform the five daily prayers correctly?',
+          createdAt: DateTime.parse('2024-06-20T11:00:00Z'),
+          upvotes: 18,
+          language: 'English',
+          isFlagged: false,
+          isHidden: false,
+          isTopAnswer: true,
+        ),
+      ],
+    ),
+    Question(
+      id: '2',
+      text: 'What is the correct way to perform wudu (ablution)? I want to make sure I\'m doing it correctly.',
+      shortText: 'What is the correct way to perform wudu?',
+      user: User(name: 'Muhammad Ali'),
+      createdAt: DateTime.parse('2024-06-19T15:45:00Z'),
+      isPublic: true,
+      isFlagged: false,
+      isAnswered: true,
+      category: 'Purification',
+      language: 'English',
+      likes: 31,
+      shares: 12,
+      views: 203,
+      answers: [
+        Answer(
+          id: 'a2',
+          text: 'Wudu involves washing specific parts of the body in order: hands, mouth, nose, face, arms, head, and feet. Start with the intention (niyyah) and say Bismillah.',
+          shortText: 'Step-by-step wudu procedure...',
+          volunteer: Volunteer(name: 'Fatima Al-Zahra', rating: 4.6),
+          questionText: 'What is the correct way to perform wudu?',
+          createdAt: DateTime.parse('2024-06-19T16:15:00Z'),
+          upvotes: 25,
+          language: 'English',
+          isFlagged: false,
+          isHidden: false,
+          isTopAnswer: true,
+        ),
+      ],
+    ),
+    Question(
+      id: '3',
+      text: 'Someone told me that music is haram in Islam. Is this true? What about nasheed?',
+      shortText: 'Is music haram in Islam?',
+      user: User(name: 'Omar Khan'),
+      createdAt: DateTime.parse('2024-06-18T20:15:00Z'),
+      isPublic: false,
+      isFlagged: true,
+      isAnswered: false,
+      category: 'Lifestyle',
+      language: 'English',
+      likes: 5,
+      shares: 1,
+      views: 67,
+      answers: [],
+    ),
+    Question(
+      id: '4',
+      text: 'When is it permissible to break the fast during Ramadan?',
+      shortText: 'When can you break fast during Ramadan?',
+      user: User(name: 'Aisha Mohamed'),
+      createdAt: DateTime.parse('2024-06-17T09:20:00Z'),
+      isPublic: true,
+      isFlagged: false,
+      isAnswered: true,
+      category: 'Fasting',
+      language: 'English',
+      likes: 19,
+      shares: 6,
+      views: 134,
+      answers: [
+        Answer(
+          id: 'a3',
+          text: 'There are specific circumstances when breaking the fast is permissible or required, such as illness, travel, pregnancy, or if continuing would cause harm.',
+          shortText: 'Permissible circumstances for breaking fast...',
+          volunteer: Volunteer(name: 'Imam Abdullah', rating: 4.9),
+          questionText: 'When can you break fast during Ramadan?',
+          createdAt: DateTime.parse('2024-06-17T10:00:00Z'),
+          upvotes: 22,
+          language: 'English',
+          isFlagged: false,
+          isHidden: false,
+          isTopAnswer: true,
+        ),
+      ],
+    ),
+  ];
+
+  final List<Answer> _answers = [
+    Answer(
+      id: 'ans1',
+      text: 'The five daily prayers are fundamental to Islamic practice. Fajr is before sunrise, Dhuhr at midday, Asr in the afternoon, Maghrib at sunset, and Isha at night. Each prayer has specific steps including ablution (wudu), facing Qibla, and following the prescribed movements and recitations.',
+      shortText: 'Complete guide to the five daily prayers...',
+      volunteer: Volunteer(name: 'Ahmad Hassan', rating: 4.8),
+      questionText: 'How to perform the five daily prayers correctly?',
+      createdAt: DateTime.parse('2024-06-20T11:00:00Z'),
+      upvotes: 18,
+      language: 'English',
+      isFlagged: false,
+      isHidden: false,
+    ),
+    Answer(
+      id: 'ans2',
+      text: 'Wudu involves washing specific parts of the body in order: hands, mouth, nose, face, arms, head, and feet. Start with the intention (niyyah) and say Bismillah.',
+      shortText: 'Step-by-step wudu procedure...',
+      volunteer: Volunteer(name: 'Fatima Al-Zahra', rating: 4.6),
+      questionText: 'What is the correct way to perform wudu?',
+      createdAt: DateTime.parse('2024-06-19T16:15:00Z'),
+      upvotes: 25,
+      language: 'English',
+      isFlagged: false,
+      isHidden: false,
+    ),
+    Answer(
+      id: 'ans3',
+      text: 'Music in Islam is a complex topic with different scholarly opinions. Generally, vocals without instruments (nasheed) are more widely accepted.',
+      shortText: 'Islamic perspective on music and nasheed...',
+      volunteer: Volunteer(name: 'Muhammad Khan', rating: 4.7),
+      questionText: 'Is music haram in Islam?',
+      createdAt: DateTime.parse('2024-06-18T21:00:00Z'),
+      upvotes: 8,
+      language: 'English',
+      isFlagged: true,
+      isHidden: false,
+    ),
+  ];
+
+  List<Question> get _filteredQuestions {
+    return _questions.where((question) {
+      final matchesSearch = question.shortText.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+          question.user.name.toLowerCase().contains(_searchQuery.toLowerCase());
+      final matchesCategory = _selectedCategory == 'All' || question.category == _selectedCategory;
+      final matchesLanguage = _selectedLanguage == 'All' || question.language == _selectedLanguage;
+      return matchesSearch && matchesCategory && matchesLanguage;
+    }).toList();
+  }
+
+  List<Answer> get _filteredAnswers {
+    return _answers.where((answer) {
+      final matchesSearch = answer.shortText.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+          answer.volunteer.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+          answer.questionText.toLowerCase().contains(_searchQuery.toLowerCase());
+      final matchesLanguage = _selectedLanguage == 'All' || answer.language == _selectedLanguage;
+      return matchesSearch && matchesLanguage;
+    }).toList();
+  }
+
+  List<dynamic> get _flaggedContent {
+    final flaggedQuestions = _questions.where((q) => q.isFlagged).map((q) => {'type': 'question', 'data': q}).toList();
+    final flaggedAnswers = _answers.where((a) => a.isFlagged).map((a) => {'type': 'answer', 'data': a}).toList();
+    return [...flaggedQuestions, ...flaggedAnswers];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isTablet = MediaQuery.of(context).size.width >= 768;
+    final isMobile = MediaQuery.of(context).size.width < 768;
+
+    return Scaffold(
+      backgroundColor: islamicCream,
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Header
+            Container(
+              padding: EdgeInsets.all(isMobile ? 16 : 24),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Questions & Answers',
+                              style: TextStyle(
+                                fontSize: isMobile ? 24 : 32,
+                                fontWeight: FontWeight.bold,
+                                color: islamicGreenDark,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Manage questions, answers, and moderate content',
+                              style: TextStyle(
+                                fontSize: isMobile ? 14 : 16,
+                                color: islamicGreen,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (!isMobile)
+                        ElevatedButton.icon(
+                          onPressed: () {},
+                          icon: const Icon(Icons.bar_chart, size: 16),
+                          label: const Text('View Analytics'),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: islamicGreen,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  // Tab Navigation
+                  Container(
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF3F4F6),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: TabBar(
+                      controller: _tabController,
+                      indicatorSize: TabBarIndicatorSize.tab,
+                      indicator: BoxDecoration(
+                        color: islamicGreen,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      labelColor: Colors.white,
+                      unselectedLabelColor: const Color(0xFF6B7280),
+                      dividerColor: Colors.transparent,
+                      tabs: [
+                        Tab(text: 'All Questions'),
+                        Tab(text: 'Answers'),
+                        Tab(text: 'Flagged (${_flaggedContent.length})'),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // Stats Cards
+            Container(
+              padding: EdgeInsets.all(isMobile ? 16 : 24),
+              child: _buildStatsCards(isMobile),
+            ),
+
+            // Search and Filters
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: isMobile ? 16 : 24),
+              child: _buildSearchAndFilters(isMobile),
+            ),
+
+            // Content
+            Expanded(
+              child: Container(
+                margin: EdgeInsets.all(isMobile ? 16 : 24),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(8),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 4,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: TabBarView(
+                  controller: _tabController,
+                  children: [
+                    _buildQuestionsTab(isMobile),
+                    _buildAnswersTab(isMobile),
+                    _buildFlaggedTab(isMobile),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStatsCards(bool isMobile) {
+    final stats = [
+      {
+        'title': 'Total Questions',
+        'value': _questions.length.toString(),
+        'icon': Icons.help_outline,
+        'color': islamicGreen,
+      },
+      {
+        'title': 'Answered',
+        'value': _questions.where((q) => q.isAnswered).length.toString(),
+        'icon': Icons.check_circle_outline,
+        'color': Colors.green,
+      },
+      {
+        'title': 'Total Answers',
+        'value': _answers.length.toString(),
+        'icon': Icons.access_time,
+        'color': Colors.orange,
+      },
+      {
+        'title': 'Flagged Content',
+        'value': _flaggedContent.length.toString(),
+        'icon': Icons.flag_outlined,
+        'color': Colors.red,
+      },
+    ];
+
+    if (isMobile) {
+      return Column(
+        children: [
+          Row(
+            children: [
+              Expanded(child: _buildStatCard(stats[0])),
+              const SizedBox(width: 8),
+              Expanded(child: _buildStatCard(stats[1])),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(child: _buildStatCard(stats[2])),
+              const SizedBox(width: 8),
+              Expanded(child: _buildStatCard(stats[3])),
+            ],
+          ),
+        ],
+      );
+    }
+
+    return Row(
+      children: stats.map((stat) => Expanded(
+        child: Container(
+          margin: const EdgeInsets.only(right: 16),
+          child: _buildStatCard(stat),
+        ),
+      )).toList(),
+    );
+  }
+
+  Widget _buildStatCard(Map<String, dynamic> stat) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Icon(
+            stat['icon'],
+            size: 32,
+            color: stat['color'],
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  stat['title'],
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: Color(0xFF6B7280),
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  stat['value'],
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: islamicGreenDark,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSearchAndFilters(bool isMobile) {
+    return Column(
+      children: [
+        // Search Bar
+        Container(
+          margin: const EdgeInsets.only(bottom: 16),
+          child: TextField(
+            onChanged: (value) => setState(() => _searchQuery = value),
+            decoration: InputDecoration(
+              hintText: 'Search questions, answers, or users...',
+              prefixIcon: const Icon(Icons.search),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: const BorderSide(color: Color(0xFFD1D5DB)),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: const BorderSide(color: Color(0xFFD1D5DB)),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(color: islamicGreen),
+              ),
+              filled: true,
+              fillColor: Colors.white,
+            ),
+          ),
+        ),
+        // Filters
+        if (isMobile)
+          Column(
+            children: [
+              _buildFilterDropdown('Category', _selectedCategory, ['All', 'Prayer', 'Fasting', 'Purification', 'Lifestyle', 'Family'], (value) => setState(() => _selectedCategory = value!)),
+              const SizedBox(height: 8),
+              _buildFilterDropdown('Language', _selectedLanguage, ['All', 'English', 'Arabic', 'Urdu'], (value) => setState(() => _selectedLanguage = value!)),
+            ],
+          )
+        else
+          Row(
+            children: [
+              Expanded(child: _buildFilterDropdown('Category', _selectedCategory, ['All', 'Prayer', 'Fasting', 'Purification', 'Lifestyle', 'Family'], (value) => setState(() => _selectedCategory = value!))),
+              const SizedBox(width: 16),
+              Expanded(child: _buildFilterDropdown('Language', _selectedLanguage, ['All', 'English', 'Arabic', 'Urdu'], (value) => setState(() => _selectedLanguage = value!))),
+              const Spacer(),
+            ],
+          ),
+      ],
+    );
+  }
+
+  Widget _buildFilterDropdown(String label, String value, List<String> options, Function(String?) onChanged) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+            color: Color(0xFF374151),
+          ),
+        ),
+        const SizedBox(height: 4),
+        DropdownButtonFormField<String>(
+          value: value,
+          onChanged: onChanged,
+          decoration: InputDecoration(
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: Color(0xFFD1D5DB)),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: Color(0xFFD1D5DB)),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(color: islamicGreen),
+            ),
+            filled: true,
+            fillColor: Colors.white,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          ),
+          items: options.map((option) => DropdownMenuItem(
+            value: option,
+            child: Text(option),
+          )).toList(),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildQuestionsTab(bool isMobile) {
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: const BoxDecoration(
+            border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+          ),
+          child: Row(
+            children: [
+              Text(
+                'All Questions',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: islamicGreenDark,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView.builder(
+            padding: const EdgeInsets.all(16),
+            itemCount: _filteredQuestions.length,
+            itemBuilder: (context, index) {
+              final question = _filteredQuestions[index];
+              return _buildQuestionCard(question, isMobile);
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAnswersTab(bool isMobile) {
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: const BoxDecoration(
+            border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+          ),
+          child: Row(
+            children: [
+              Text(
+                'All Answers',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: islamicGreenDark,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView.builder(
+            padding: const EdgeInsets.all(16),
+            itemCount: _filteredAnswers.length,
+            itemBuilder: (context, index) {
+              final answer = _filteredAnswers[index];
+              return _buildAnswerCard(answer, isMobile);
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFlaggedTab(bool isMobile) {
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: const BoxDecoration(
+            border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+          ),
+          child: Row(
+            children: [
+              Text(
+                'Flagged Content',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: islamicGreenDark,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView.builder(
+            padding: const EdgeInsets.all(16),
+            itemCount: _flaggedContent.length,
+            itemBuilder: (context, index) {
+              final item = _flaggedContent[index];
+              if (item['type'] == 'question') {
+                return _buildQuestionCard(item['data'], isMobile, showFlaggedBadge: true);
+              } else {
+                return _buildAnswerCard(item['data'], isMobile, showFlaggedBadge: true);
+              }
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildQuestionCard(Question question, bool isMobile, {bool showFlaggedBadge = false}) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFE5E7EB)),
+      ),
+      child: InkWell(
+        onTap: () => _showQuestionDetails(question),
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Header
+              Row(
+                children: [
+                  CircleAvatar(
+                    radius: 16,
+                    backgroundColor: islamicGreen.withOpacity(0.1),
+                    child: Text(
+                      question.user.name.split(' ').map((n) => n[0]).join(''),
+                      style: TextStyle(
+                        color: islamicGreen,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          question.user.name,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 14,
+                          ),
+                        ),
+                        Text(
+                          _formatDate(question.createdAt),
+                          style: const TextStyle(
+                            color: Color(0xFF6B7280),
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  PopupMenuButton<String>(
+                    onSelected: (value) => _handleQuestionAction(value, question),
+                    itemBuilder: (context) => [
+                      const PopupMenuItem(value: 'view', child: Text('View Details')),
+                      const PopupMenuItem(value: 'edit', child: Text('Edit Question')),
+                      const PopupMenuItem(value: 'flag', child: Text('Flag/Unflag')),
+                      const PopupMenuItem(value: 'delete', child: Text('Delete')),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              // Question Text
+              Text(
+                question.shortText,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16,
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 8),
+              // Badges
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  if (showFlaggedBadge)
+                    _buildBadge('Flagged', Colors.red),
+                  _buildBadge(question.isAnswered ? 'Answered' : 'Pending', 
+                             question.isAnswered ? Colors.green : Colors.orange),
+                  _buildBadge(question.isPublic ? 'Public' : 'Private', 
+                             question.isPublic ? islamicGreen : Colors.grey),
+                  _buildBadge(question.category, Colors.blue, outlined: true),
+                  _buildBadge(question.language, Colors.purple, outlined: true),
+                ],
+              ),
+              const SizedBox(height: 12),
+              // Engagement Stats
+              Row(
+                children: [
+                  _buildEngagementStat(Icons.favorite_outline, question.likes),
+                  const SizedBox(width: 16),
+                  _buildEngagementStat(Icons.share_outlined, question.shares),
+                  const SizedBox(width: 16),
+                  _buildEngagementStat(Icons.visibility_outlined, question.views),
+                  const Spacer(),
+                  if (question.answers.isNotEmpty)
+                    Text(
+                      '${question.answers.length} answers',
+                      style: const TextStyle(
+                        color: Color(0xFF6B7280),
+                        fontSize: 12,
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAnswerCard(Answer answer, bool isMobile, {bool showFlaggedBadge = false}) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFE5E7EB)),
+      ),
+      child: InkWell(
+        onTap: () => _showAnswerDetails(answer),
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Header
+              Row(
+                children: [
+                  CircleAvatar(
+                    radius: 16,
+                    backgroundColor: Colors.green.withOpacity(0.1),
+                    child: Text(
+                      answer.volunteer.name.split(' ').map((n) => n[0]).join(''),
+                      style: const TextStyle(
+                        color: Colors.green,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          answer.volunteer.name,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 14,
+                          ),
+                        ),
+                        Row(
+                          children: [
+                            const Icon(Icons.star, color: Colors.amber, size: 12),
+                            const SizedBox(width: 2),
+                            Text(
+                              '${answer.volunteer.rating}/5',
+                              style: const TextStyle(
+                                color: Color(0xFF6B7280),
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  PopupMenuButton<String>(
+                    onSelected: (value) => _handleAnswerAction(value, answer),
+                    itemBuilder: (context) => [
+                      const PopupMenuItem(value: 'view', child: Text('View Full Answer')),
+                      const PopupMenuItem(value: 'edit', child: Text('Edit Answer')),
+                      const PopupMenuItem(value: 'hide', child: Text('Hide Answer')),
+                      const PopupMenuItem(value: 'delete', child: Text('Delete')),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              // Question Reference
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF9FAFB),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  'Re: ${answer.questionText}',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: Color(0xFF6B7280),
+                    fontStyle: FontStyle.italic,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(height: 8),
+              // Answer Text
+              Text(
+                answer.shortText,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
+                ),
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 8),
+              // Badges and Stats
+              Row(
+                children: [
+                  if (showFlaggedBadge)
+                    _buildBadge('Flagged', Colors.red),
+                  if (answer.isTopAnswer)
+                    _buildBadge('Top Answer', Colors.green),
+                  _buildBadge(answer.language, Colors.purple, outlined: true),
+                  const Spacer(),
+                  Row(
+                    children: [
+                      const Icon(Icons.thumb_up_outlined, size: 16, color: Colors.green),
+                      const SizedBox(width: 4),
+                      Text(
+                        '${answer.upvotes}',
+                        style: const TextStyle(
+                          color: Color(0xFF6B7280),
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBadge(String text, Color color, {bool outlined = false}) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: outlined ? Colors.transparent : color.withOpacity(0.1),
+        border: outlined ? Border.all(color: color.withOpacity(0.3)) : null,
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          color: outlined ? color : color.withOpacity(0.8),
+          fontSize: 10,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEngagementStat(IconData icon, int count) {
+    return Row(
+      children: [
+        Icon(icon, size: 14, color: const Color(0xFF6B7280)),
+        const SizedBox(width: 4),
+        Text(
+          count.toString(),
+          style: const TextStyle(
+            color: Color(0xFF6B7280),
+            fontSize: 12,
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _handleQuestionAction(String action, Question question) {
+    switch (action) {
+      case 'view':
+        _showQuestionDetails(question);
+        break;
+      case 'edit':
+        _showEditQuestionDialog(question);
+        break;
+      case 'flag':
+        _showSnackbar('Question ${question.isFlagged ? "unflagged" : "flagged"}');
+        break;
+      case 'delete':
+        _showDeleteConfirmation('question', () {
+          _showSnackbar('Question deleted');
+        });
+        break;
+    }
+  }
+
+  void _handleAnswerAction(String action, Answer answer) {
+    switch (action) {
+      case 'view':
+        _showAnswerDetails(answer);
+        break;
+      case 'edit':
+        _showSnackbar('Edit answer functionality would be implemented here');
+        break;
+      case 'hide':
+        _showSnackbar('Answer hidden from public view');
+        break;
+      case 'delete':
+        _showDeleteConfirmation('answer', () {
+          _showSnackbar('Answer deleted');
+        });
+        break;
+    }
+  }
+
+  void _showQuestionDetails(Question question) {
+    showDialog(
+      context: context,
+      builder: (context) => Dialog(
+        child: Container(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.8,
+            maxWidth: 600,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+                ),
+                child: Row(
+                  children: [
+                    const Expanded(
+                      child: Text(
+                        'Question Details',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.pop(context),
+                      icon: const Icon(Icons.close),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // User info
+                      Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 20,
+                            backgroundColor: islamicGreen.withOpacity(0.1),
+                            child: Text(
+                              question.user.name.split(' ').map((n) => n[0]).join(''),
+                              style: TextStyle(
+                                color: islamicGreen,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                question.user.name,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              Text(
+                                _formatDate(question.createdAt),
+                                style: const TextStyle(
+                                  color: Color(0xFF6B7280),
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      // Question text
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF9FAFB),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          question.text,
+                          style: const TextStyle(fontSize: 14),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      // Answers
+                      if (question.answers.isNotEmpty) ...[
+                        Text(
+                          'Answers (${question.answers.length})',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: islamicGreenDark,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        ...question.answers.map((answer) => Container(
+                          margin: const EdgeInsets.only(bottom: 12),
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            border: Border.all(color: const Color(0xFFE5E7EB)),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  CircleAvatar(
+                                    radius: 16,
+                                    backgroundColor: Colors.green.withOpacity(0.1),
+                                    child: Text(
+                                      answer.volunteer.name.split(' ').map((n) => n[0]).join(''),
+                                      style: const TextStyle(
+                                        color: Colors.green,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          answer.volunteer.name,
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 14,
+                                          ),
+                                        ),
+                                        Row(
+                                          children: [
+                                            const Icon(Icons.star, color: Colors.amber, size: 12),
+                                            const SizedBox(width: 2),
+                                            Text(
+                                              '${answer.volunteer.rating}/5',
+                                              style: const TextStyle(
+                                                color: Color(0xFF6B7280),
+                                                fontSize: 10,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  if (answer.isTopAnswer)
+                                    _buildBadge('Top Answer', Colors.green),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Text(answer.text),
+                              const SizedBox(height: 8),
+                              Text(
+                                '${answer.upvotes} upvotes • ${_formatDate(answer.createdAt)}',
+                                style: const TextStyle(
+                                  color: Color(0xFF6B7280),
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
+                          ),
+                        )),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  border: Border(top: BorderSide(color: Color(0xFFE5E7EB))),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Close'),
+                    ),
+                    const SizedBox(width: 8),
+                    ElevatedButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                        _showEditQuestionDialog(question);
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: islamicGreen,
+                        foregroundColor: Colors.white,
+                      ),
+                      child: const Text('Edit Question'),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showAnswerDetails(Answer answer) {
+    showDialog(
+      context: context,
+      builder: (context) => Dialog(
+        child: Container(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.7,
+            maxWidth: 500,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+                ),
+                child: Row(
+                  children: [
+                    const Expanded(
+                      child: Text(
+                        'Answer Details',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.pop(context),
+                      icon: const Icon(Icons.close),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Volunteer info
+                      Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 20,
+                            backgroundColor: Colors.green.withOpacity(0.1),
+                            child: Text(
+                              answer.volunteer.name.split(' ').map((n) => n[0]).join(''),
+                              style: const TextStyle(
+                                color: Colors.green,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                answer.volunteer.name,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              Row(
+                                children: [
+                                  const Icon(Icons.star, color: Colors.amber, size: 16),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    '${answer.volunteer.rating}/5',
+                                    style: const TextStyle(
+                                      color: Color(0xFF6B7280),
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      // Question reference
+                      const Text(
+                        'Question:',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 12,
+                          color: Color(0xFF6B7280),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF9FAFB),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          answer.questionText,
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      // Answer text
+                      const Text(
+                        'Answer:',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 12,
+                          color: Color(0xFF6B7280),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF9FAFB),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          answer.text,
+                          style: const TextStyle(fontSize: 14),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        'Posted on ${_formatDate(answer.createdAt)} • Language: ${answer.language}',
+                        style: const TextStyle(
+                          color: Color(0xFF6B7280),
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  border: Border(top: BorderSide(color: Color(0xFFE5E7EB))),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Close'),
+                    ),
+                    const SizedBox(width: 8),
+                    ElevatedButton(
+                      onPressed: () => _showSnackbar('Edit answer functionality would be implemented here'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: islamicGreen,
+                        foregroundColor: Colors.white,
+                      ),
+                      child: const Text('Edit Answer'),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showEditQuestionDialog(Question question) {
+    final textController = TextEditingController(text: question.text);
+    String selectedCategory = question.category;
+
+    showDialog(
+      context: context,
+      builder: (context) => Dialog(
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 500),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+                ),
+                child: Row(
+                  children: [
+                    const Expanded(
+                      child: Text(
+                        'Edit Question',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.pop(context),
+                      icon: const Icon(Icons.close),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Category',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    DropdownButtonFormField<String>(
+                      value: selectedCategory,
+                      onChanged: (value) => selectedCategory = value!,
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      items: ['Prayer', 'Fasting', 'Purification', 'Lifestyle', 'Family', 'Business']
+                          .map((category) => DropdownMenuItem(
+                                value: category,
+                                child: Text(category),
+                              ))
+                          .toList(),
+                    ),
+                    const SizedBox(height: 16),
+                    const Text(
+                      'Question Text',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: textController,
+                      maxLines: 6,
+                      decoration: InputDecoration(
+                        hintText: 'Enter question text...',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  border: Border(top: BorderSide(color: Color(0xFFE5E7EB))),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Cancel'),
+                    ),
+                    const SizedBox(width: 8),
+                    ElevatedButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                        _showSnackbar('Question updated successfully');
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: islamicGreen,
+                        foregroundColor: Colors.white,
+                      ),
+                      child: const Text('Save Changes'),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showDeleteConfirmation(String type, VoidCallback onConfirm) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Delete $type'),
+        content: Text('Are you sure you want to delete this $type? This action cannot be undone.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context);
+              onConfirm();
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showSnackbar(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: islamicGreen,
+      ),
+    );
+  }
+
+  String _formatDate(DateTime date) {
+    return '${date.day}/${date.month}/${date.year}';
+  }
+}
