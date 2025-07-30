@@ -91,12 +91,18 @@ class _QuestionsAdminPageState extends State<QuestionsAdminPage> with TickerProv
   Question? _selectedQuestion;
   Answer? _selectedAnswer;
 
-  // Islamic Color Palette
-  static const Color islamicGreen = Color(0xFF0D7377);
-  static const Color islamicGreenLight = Color(0xFF14A085);
-  static const Color islamicGold = Color(0xFFD4AF37);
-  static const Color islamicCream = Color(0xFFFDF6E3);
-  static const Color islamicGreenDark = Color(0xFF0A5A5D);
+  // Islamic Color Palette - Exact match from design
+  static const Color islamicGreen50 = Color(0xFFF4FBF7);
+  static const Color islamicGreen100 = Color(0xFFE6F4ED);
+  static const Color islamicGreen200 = Color(0xFFCCE8D8);
+  static const Color islamicGreen300 = Color(0xFFB3DCC3);
+  static const Color islamicGreen400 = Color(0xFF7AC09A);
+  static const Color islamicGreen500 = Color(0xFF2D7A47);
+  static const Color islamicGreen600 = Color(0xFF235831);
+  static const Color islamicGreen700 = Color(0xFF1A4025);
+  static const Color islamicGreen800 = Color(0xFF142E1C);
+  static const Color islamicGreen900 = Color(0xFF0C1C12);
+  static const Color islamicCream = Color(0xFFFDF8F0);
 
   @override
   void initState() {
