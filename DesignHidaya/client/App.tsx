@@ -126,6 +126,14 @@ const App = () => (
               </AdminLayout>
             }
           />
+          <Route
+            path="/admin/flags"
+            element={
+              <AdminLayout>
+                <AdminFlags />
+              </AdminLayout>
+            }
+          />
 
           {/* Admin Sub-routes */}
           <Route
