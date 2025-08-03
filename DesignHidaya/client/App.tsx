@@ -22,6 +22,7 @@ import AdminQuestions from "./pages/admin/Questions";
 import AdminLessons from "./pages/admin/Lessons";
 import AdminStories from "./pages/admin/Stories";
 import AdminAnalytics from "./pages/admin/Analytics";
+import AdminFlags from "./pages/admin/Flags";
 import QuestionsManagement from "./pages/admin/QuestionsManagement";
 
 const queryClient = new QueryClient();
