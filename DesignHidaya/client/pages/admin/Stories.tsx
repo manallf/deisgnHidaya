@@ -160,7 +160,7 @@ export default function AdminStories() {
       afterIslam: "الآن أدرس العلوم الإسلامية وأساعد الفتيات الجدد في الإسلام. الحمد لله على هذه النعمة.",
       type: "video",
       mediaUrl: "/videos/maria-story.mp4",
-      quote: "الهداية نور من الله ��نير طريق الضالين",
+      quote: "اله��اية نور من الله ينير طريق الضالين",
       SaveCount: "89",
       likeCount: "312",
       views: "2850",
@@ -405,13 +405,14 @@ export default function AdminStories() {
               </TableHeader>
               <TableBody>
                 {filteredStories.map((story) => (
-                  <TableRow key={story.id}>
+                  <TableRow key={story._id}>
                     <TableCell className="max-w-md">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          {getMediaIcon(story.mediaType)}
+                          {getMediaIcon(story.type)}
                           <p className="font-medium line-clamp-1">{story.title}</p>
                         </div>
+                        <p className="text-xs text-muted-foreground line-clamp-1">{story.description}</p>
                         <div className="flex gap-1 flex-wrap">
                           {story.tags.slice(0, 3).map((tag) => (
                             <Badge key={tag} variant="outline" className="text-xs">
@@ -431,28 +432,28 @@ export default function AdminStories() {
                         <Avatar className="h-6 w-6">
                           <AvatarImage src="/placeholder.svg" />
                           <AvatarFallback className="bg-islamic-green-100 text-islamic-green-700 text-xs">
-                            {story.author.name.split(' ').map(n => n[0]).join('')}
+                            {story.name.split(' ').map(n => n[0]).join('')}
                           </AvatarFallback>
                         </Avatar>
                         <div>
-                          <p className="text-sm font-medium">{story.author.name}</p>
-                          <p className="text-xs text-muted-foreground">{story.author.country}</p>
+                          <p className="text-sm font-medium">{story.name}</p>
+                          <p className="text-xs text-muted-foreground">{story.country}</p>
                         </div>
                       </div>
                     </TableCell>
                     <TableCell>
-                      <Badge variant="outline">{story.language}</Badge>
+                      <Badge variant="outline">{story.type}</Badge>
                     </TableCell>
                     <TableCell>{getStatusBadge(story)}</TableCell>
                     <TableCell>
                       <div className="flex items-center gap-4 text-sm text-muted-foreground">
                         <div className="flex items-center gap-1">
                           <Heart className="h-3 w-3" />
-                          {story.likes}
+                          {story.likeCount}
                         </div>
                         <div className="flex items-center gap-1">
                           <Bookmark className="h-3 w-3" />
-                          {story.saves}
+                          {story.SaveCount}
                         </div>
                         <div className="flex items-center gap-1">
                           <Eye className="h-3 w-3" />
