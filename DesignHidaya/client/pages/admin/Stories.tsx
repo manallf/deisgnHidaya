@@ -160,7 +160,7 @@ export default function AdminStories() {
       afterIslam: "الآن أدرس العلوم الإسلامية وأساعد الفتيات الجدد في الإسلام. الحمد لله على هذه النعمة.",
       type: "video",
       mediaUrl: "/videos/maria-story.mp4",
-      quote: "الهداية نور من ا��له ينير طريق الضالين",
+      quote: "الهداية نور من الله ينير طريق الضالين",
       SaveCount: "89",
       likeCount: "312",
       views: "2850",
@@ -261,12 +261,15 @@ export default function AdminStories() {
     setIsEditDialogOpen(false);
     setFormData({
       title: "",
-      content: "",
-      authorName: "",
-      authorCountry: "",
+      description: "",
+      background: "",
+      journeyToIslam: "",
+      afterIslam: "",
+      quote: "",
+      name: "",
+      country: "",
       tags: "",
-      language: "English",
-      mediaType: "text",
+      type: "text",
     });
   };
 
