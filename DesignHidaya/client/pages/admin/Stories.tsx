@@ -151,8 +151,8 @@ export default function AdminStories() {
     {
       _id: "687ff156f3c51aa50b344978",
       title: "من الظلمة إلى النور",
-      description: "رحلة من اليأس إلى الإيمان",
-      background: "كنت أعيش في إسب��نيا بلا هدف أو معنى. المادية والملذات لم تملأ الفراغ في قلبي.",
+      description: "رحلة من اليأس إلى الإيما��",
+      background: "كنت أعيش في إسبانيا بلا هدف أو معنى. المادية والملذات لم تملأ الفراغ في قلبي.",
       journeyToIslam: "التقيت بأخت مسلمة في الجامعة غيرت نظرتي للحياة. القرآن والصلاة أصبحا نور حياتي.",
       afterIslam: "الآن أدرس العلوم الإسلامية وأساعد الفتيات الجدد في الإسلام. الحمد لله على هذه النعمة.",
       type: "video",
@@ -187,17 +187,14 @@ export default function AdminStories() {
 
   const filteredStories = stories.filter((story) => {
     const matchesSearch = story.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         story.author.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         story.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          story.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
-    const matchesLanguage = languageFilter === "all" || story.language === languageFilter;
-    const matchesType = typeFilter === "all" || story.mediaType === typeFilter;
-    
-    let matchesStatus = true;
-    if (statusFilter === "published") matchesStatus = story.isPublished;
-    else if (statusFilter === "draft") matchesStatus = !story.isPublished;
-    else if (statusFilter === "featured") matchesStatus = story.isFeatured;
+    const matchesType = typeFilter === "all" || story.type === typeFilter;
 
-    return matchesSearch && matchesLanguage && matchesType && matchesStatus;
+    let matchesStatus = true;
+    if (statusFilter === "featured") matchesStatus = parseInt(story.SaveCount) > 50; // Featured if saves > 50
+
+    return matchesSearch && matchesType && matchesStatus;
   });
 
   const getStatusBadge = (story: Story) => {
