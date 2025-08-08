@@ -310,7 +310,7 @@ export default function AdminStories() {
             <div className="ml-4">
               <p className="text-sm font-medium text-muted-foreground">Total Views</p>
               <p className="text-2xl font-bold text-islamic-green-800">
-                {stories.reduce((sum, story) => sum + story.views, 0).toLocaleString()}
+                {stories.reduce((sum, story) => sum + parseInt(story.views), 0).toLocaleString()}
               </p>
             </div>
           </CardContent>
@@ -321,7 +321,7 @@ export default function AdminStories() {
             <div className="ml-4">
               <p className="text-sm font-medium text-muted-foreground">Total Likes</p>
               <p className="text-2xl font-bold text-islamic-green-800">
-                {stories.reduce((sum, story) => sum + story.likes, 0).toLocaleString()}
+                {stories.reduce((sum, story) => sum + parseInt(story.likeCount), 0).toLocaleString()}
               </p>
             </div>
           </CardContent>
@@ -330,9 +330,9 @@ export default function AdminStories() {
           <CardContent className="flex items-center p-6">
             <Bookmark className="h-8 w-8 text-yellow-600" />
             <div className="ml-4">
-              <p className="text-sm font-medium text-muted-foreground">Featured</p>
+              <p className="text-sm font-medium text-muted-foreground">Total Saves</p>
               <p className="text-2xl font-bold text-islamic-green-800">
-                {stories.filter(s => s.isFeatured).length}
+                {stories.reduce((sum, story) => sum + parseInt(story.SaveCount), 0).toLocaleString()}
               </p>
             </div>
           </CardContent>
