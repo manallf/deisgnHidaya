@@ -157,7 +157,7 @@ export default function AdminStories() {
       description: "رحلة من اليأس إلى الإيمان",
       background: "كنت أعيش في إسبانيا بلا هدف أو معنى. المادية والملذات لم تملأ الفراغ في قلبي.",
       journeyToIslam: "التقيت بأخت مسلمة في الجامعة غيرت نظرتي للحياة. القرآن والصلاة أصبحا نور حياتي.",
-      afterIslam: "الآن أدرس العلوم الإسلامية وأساعد الفتيات الجدد في الإسلام. الحمد لله على هذه النعمة.",
+      afterIslam: "الآن أدرس العلوم الإسلامية وأساعد الفتيات ا��جدد في الإسلام. الحمد لله على هذه النعمة.",
       type: "video",
       mediaUrl: "/videos/maria-story.mp4",
       quote: "الهداية نور من الله ينير طريق الضالين",
@@ -373,10 +373,9 @@ export default function AdminStories() {
                 <SelectValue placeholder="Filter by status" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Status</SelectItem>
-                <SelectItem value="published">Published</SelectItem>
-                <SelectItem value="draft">Draft</SelectItem>
+                <SelectItem value="all">All Stories</SelectItem>
                 <SelectItem value="featured">Featured</SelectItem>
+                <SelectItem value="popular">Popular</SelectItem>
               </SelectContent>
             </Select>
           </div>
