@@ -75,7 +75,6 @@ interface Story {
 
 export default function AdminStories() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [languageFilter, setLanguageFilter] = useState("all");
   const [typeFilter, setTypeFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [selectedStory, setSelectedStory] = useState<Story | null>(null);
