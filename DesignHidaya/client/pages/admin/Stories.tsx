@@ -85,12 +85,15 @@ export default function AdminStories() {
 
   const [formData, setFormData] = useState({
     title: "",
-    content: "",
-    authorName: "",
-    authorCountry: "",
+    description: "",
+    background: "",
+    journeyToIslam: "",
+    afterIslam: "",
+    quote: "",
+    name: "",
+    country: "",
     tags: "",
-    language: "English",
-    mediaType: "text" as const,
+    type: "text" as const,
   });
 
   // Mock data based on database structure
