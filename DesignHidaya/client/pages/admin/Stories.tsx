@@ -157,10 +157,10 @@ export default function AdminStories() {
       description: "رحلة من اليأس إلى الإيمان",
       background: "كنت أعيش في إسبانيا بلا هدف أو معنى. المادية والملذات لم تملأ الفراغ في قلبي.",
       journeyToIslam: "التقيت بأخت مسلمة في الجامعة غيرت نظرتي للحياة. القرآن والصلاة أصبحا نور حياتي.",
-      afterIslam: "الآن أدرس العلوم الإسلامية وأساعد الفتيات ا��جدد في الإسلام. الحمد لله على هذه النعمة.",
+      afterIslam: "الآن أدرس العلوم الإسلامية وأساعد الفتيات الجدد في الإسلام. الحمد لله على هذه النعمة.",
       type: "video",
       mediaUrl: "/videos/maria-story.mp4",
-      quote: "الهداية نور من الله ينير طريق الضالين",
+      quote: "الهداية نور من الله ��نير طريق الضالين",
       SaveCount: "89",
       likeCount: "312",
       views: "2850",
@@ -396,7 +396,7 @@ export default function AdminStories() {
                 <TableRow>
                   <TableHead>Story</TableHead>
                   <TableHead>Author</TableHead>
-                  <TableHead>Language</TableHead>
+                  <TableHead>Type</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Engagement</TableHead>
                   <TableHead>Created</TableHead>
