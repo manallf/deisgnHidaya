@@ -55,25 +55,22 @@ import {
 } from "lucide-react";
 
 interface Story {
-  id: string;
+  _id: string;
   title: string;
-  content: string;
-  author: {
-    name: string;
-    country: string;
-    avatar?: string;
-  };
-  createdAt: string;
-  updatedAt: string;
-  tags: string[];
-  language: string;
-  mediaType: "text" | "audio" | "video";
+  description: string;
+  background: string;
+  journeyToIslam: string;
+  afterIslam: string;
+  type: "text" | "audio" | "video";
   mediaUrl?: string;
-  likes: number;
-  saves: number;
-  views: number;
-  isPublished: boolean;
-  isFeatured: boolean;
+  quote: string;
+  SaveCount: string;
+  likeCount: string;
+  views: string;
+  name: string;
+  country: string;
+  tags: string[];
+  createdAt: string;
 }
 
 export default function AdminStories() {
