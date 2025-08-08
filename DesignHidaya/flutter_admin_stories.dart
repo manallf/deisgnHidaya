@@ -1008,7 +1008,392 @@ class _AdminStoriesPageState extends State<AdminStoriesPage> {
   }
 
   void _showEditStoryDialog(Story story) {
-    _showSnackbar('Edit story dialog would open here for ${story.title}');
+    final titleController = TextEditingController(text: story.title);
+    final descriptionController = TextEditingController(text: story.description);
+    final backgroundController = TextEditingController(text: story.background);
+    final journeyController = TextEditingController(text: story.journeyToIslam);
+    final afterIslamController = TextEditingController(text: story.afterIslam);
+    final quoteController = TextEditingController(text: story.quote);
+    final nameController = TextEditingController(text: story.name);
+    final countryController = TextEditingController(text: story.country);
+    final tagsController = TextEditingController(text: story.tags.join(', '));
+
+    String selectedType = story.type;
+    final formKey = GlobalKey<FormState>();
+
+    showDialog(
+      context: context,
+      builder: (context) => Dialog(
+        child: Container(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(context).size.height * 0.9,
+            maxWidth: 600,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Header
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+                ),
+                child: Row(
+                  children: [
+                    const Expanded(
+                      child: Text(
+                        'Edit Story',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.pop(context),
+                      icon: const Icon(Icons.close),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Form Content
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(20),
+                  child: Form(
+                    key: formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Title and Type Row
+                        Row(
+                          children: [
+                            Expanded(
+                              flex: 2,
+                              child: _buildFormField(
+                                'Story Title',
+                                titleController,
+                                'Enter story title',
+                                required: true,
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text(
+                                    'Media Type',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  StatefulBuilder(
+                                    builder: (context, setState) => DropdownButtonFormField<String>(
+                                      value: selectedType,
+                                      onChanged: (value) {
+                                        setState(() => selectedType = value!);
+                                      },
+                                      decoration: InputDecoration(
+                                        border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                      ),
+                                      items: ['text', 'audio', 'video'].map((type) => DropdownMenuItem(
+                                        value: type,
+                                        child: Text(type.toUpperCase()),
+                                      )).toList(),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Description
+                        _buildFormField(
+                          'Description',
+                          descriptionController,
+                          'Brief description of the story...',
+                          maxLines: 2,
+                          required: true,
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Author Information Row
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _buildFormField(
+                                'Author Name',
+                                nameController,
+                                'Enter author name',
+                                required: true,
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: _buildFormField(
+                                'Country',
+                                countryController,
+                                'Enter author country',
+                                required: true,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Background
+                        _buildFormField(
+                          'Background',
+                          backgroundController,
+                          'Author\'s background before Islam...',
+                          maxLines: 3,
+                          required: true,
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Journey to Islam
+                        _buildFormField(
+                          'Journey to Islam',
+                          journeyController,
+                          'How they discovered and embraced Islam...',
+                          maxLines: 3,
+                          required: true,
+                        ),
+                        const SizedBox(height: 16),
+
+                        // After Islam
+                        _buildFormField(
+                          'After Islam',
+                          afterIslamController,
+                          'Life after accepting Islam...',
+                          maxLines: 3,
+                          required: true,
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Quote and Tags Row
+                        Row(
+                          children: [
+                            Expanded(
+                              flex: 2,
+                              child: _buildFormField(
+                                'Inspirational Quote',
+                                quoteController,
+                                'A meaningful quote from the story',
+                                required: true,
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: _buildFormField(
+                                'Tags',
+                                tagsController,
+                                'e.g. conversion, faith, journey',
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Media Upload Section (if not text)
+                        StatefulBuilder(
+                          builder: (context, setState) => selectedType != 'text'
+                            ? Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text(
+                                    'Upload Media',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Container(
+                                    width: double.infinity,
+                                    height: 120,
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        color: const Color(0xFFD1D5DB),
+                                        style: BorderStyle.solid,
+                                        width: 2,
+                                      ),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: InkWell(
+                                      onTap: () => _showSnackbar('File upload functionality would be implemented here'),
+                                      child: Column(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          Icon(
+                                            Icons.cloud_upload_outlined,
+                                            size: 48,
+                                            color: Colors.grey.shade400,
+                                          ),
+                                          const SizedBox(height: 8),
+                                          Text(
+                                            'Click to upload or drag and drop your ${selectedType} file',
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              color: Colors.grey.shade600,
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                          if (story.mediaUrl != null) ...[
+                                            const SizedBox(height: 8),
+                                            Text(
+                                              'Current file: ${story.mediaUrl!.split('/').last}',
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                color: islamicGreen600,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            ),
+                                          ],
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 16),
+                                ],
+                              )
+                            : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+
+              // Footer Actions
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  border: Border(top: BorderSide(color: Color(0xFFE5E7EB))),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    OutlinedButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Cancel'),
+                    ),
+                    const SizedBox(width: 12),
+                    ElevatedButton(
+                      onPressed: () {
+                        if (formKey.currentState!.validate()) {
+                          // Here you would typically update the story
+                          final updatedStory = Story(
+                            id: story.id,
+                            title: titleController.text,
+                            description: descriptionController.text,
+                            background: backgroundController.text,
+                            journeyToIslam: journeyController.text,
+                            afterIslam: afterIslamController.text,
+                            type: selectedType,
+                            mediaUrl: story.mediaUrl,
+                            quote: quoteController.text,
+                            saveCount: story.saveCount,
+                            likeCount: story.likeCount,
+                            views: story.views,
+                            name: nameController.text,
+                            country: countryController.text,
+                            tags: tagsController.text.split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList(),
+                            createdAt: story.createdAt,
+                          );
+
+                          Navigator.pop(context);
+                          _showSnackbar('Story "${updatedStory.title}" updated successfully');
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: islamicGreen600,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      ),
+                      child: const Text(
+                        'Update Story',
+                        style: TextStyle(fontWeight: FontWeight.w500),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFormField(
+    String label,
+    TextEditingController controller,
+    String hint, {
+    int maxLines = 1,
+    bool required = false,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        RichText(
+          text: TextSpan(
+            text: label,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: Colors.black,
+            ),
+            children: required ? [
+              const TextSpan(
+                text: ' *',
+                style: TextStyle(color: Colors.red),
+              ),
+            ] : [],
+          ),
+        ),
+        const SizedBox(height: 8),
+        TextFormField(
+          controller: controller,
+          maxLines: maxLines,
+          decoration: InputDecoration(
+            hintText: hint,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: Color(0xFFD1D5DB)),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: Color(0xFFD1D5DB)),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(color: islamicGreen600),
+            ),
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: Colors.red),
+            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+          ),
+          validator: required ? (value) {
+            if (value == null || value.trim().isEmpty) {
+              return '$label is required';
+            }
+            return null;
+          } : null,
+        ),
+      ],
+    );
   }
 
   void _showDeleteConfirmation(Story story) {
