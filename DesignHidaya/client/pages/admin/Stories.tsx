@@ -694,24 +694,24 @@ export default function AdminStories() {
               <div className="flex items-start justify-between">
                 <div className="space-y-2">
                   <h2 className="text-2xl font-bold">{selectedStory.title}</h2>
+                  <p className="text-muted-foreground">{selectedStory.description}</p>
                   <div className="flex items-center gap-2">
                     <Avatar className="h-8 w-8">
                       <AvatarImage src="/placeholder.svg" />
                       <AvatarFallback className="bg-islamic-green-100 text-islamic-green-700">
-                        {selectedStory.author.name.split(' ').map(n => n[0]).join('')}
+                        {selectedStory.name.split(' ').map(n => n[0]).join('')}
                       </AvatarFallback>
                     </Avatar>
                     <div>
-                      <p className="font-medium">{selectedStory.author.name}</p>
-                      <p className="text-sm text-muted-foreground">{selectedStory.author.country}</p>
+                      <p className="font-medium">{selectedStory.name}</p>
+                      <p className="text-sm text-muted-foreground">{selectedStory.country}</p>
                     </div>
                   </div>
                   <div className="flex gap-2">
                     {getStatusBadge(selectedStory)}
-                    <Badge variant="outline">{selectedStory.language}</Badge>
                     <div className="flex items-center gap-1">
-                      {getMediaIcon(selectedStory.mediaType)}
-                      <Badge variant="outline">{selectedStory.mediaType}</Badge>
+                      {getMediaIcon(selectedStory.type)}
+                      <Badge variant="outline">{selectedStory.type}</Badge>
                     </div>
                   </div>
                 </div>
@@ -719,11 +719,11 @@ export default function AdminStories() {
                   <div className="flex items-center gap-4">
                     <div className="flex items-center gap-1">
                       <Heart className="h-4 w-4" />
-                      {selectedStory.likes}
+                      {selectedStory.likeCount}
                     </div>
                     <div className="flex items-center gap-1">
                       <Bookmark className="h-4 w-4" />
-                      {selectedStory.saves}
+                      {selectedStory.SaveCount}
                     </div>
                     <div className="flex items-center gap-1">
                       <Eye className="h-4 w-4" />
@@ -732,7 +732,7 @@ export default function AdminStories() {
                   </div>
                 </div>
               </div>
-              
+
               <div className="flex gap-1 flex-wrap">
                 {selectedStory.tags.map((tag) => (
                   <Badge key={tag} variant="outline" className="flex items-center gap-1">
@@ -741,22 +741,31 @@ export default function AdminStories() {
                   </Badge>
                 ))}
               </div>
-              
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <p className="text-gray-800 whitespace-pre-wrap leading-relaxed">
-                  {selectedStory.content}
-                </p>
+
+              <div className="space-y-4">
+                <div className="bg-blue-50 p-4 rounded-lg">
+                  <h3 className="font-semibold text-blue-900 mb-2">Background</h3>
+                  <p className="text-blue-800 leading-relaxed">{selectedStory.background}</p>
+                </div>
+
+                <div className="bg-green-50 p-4 rounded-lg">
+                  <h3 className="font-semibold text-green-900 mb-2">Journey to Islam</h3>
+                  <p className="text-green-800 leading-relaxed">{selectedStory.journeyToIslam}</p>
+                </div>
+
+                <div className="bg-purple-50 p-4 rounded-lg">
+                  <h3 className="font-semibold text-purple-900 mb-2">After Islam</h3>
+                  <p className="text-purple-800 leading-relaxed">{selectedStory.afterIslam}</p>
+                </div>
+
+                <div className="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-400">
+                  <p className="text-yellow-800 font-medium italic">"{selectedStory.quote}"</p>
+                </div>
               </div>
-              
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div>
-                  <label className="font-medium text-gray-600">Created</label>
-                  <p className="text-gray-800">{new Date(selectedStory.createdAt).toLocaleDateString()}</p>
-                </div>
-                <div>
-                  <label className="font-medium text-gray-600">Last Updated</label>
-                  <p className="text-gray-800">{new Date(selectedStory.updatedAt).toLocaleDateString()}</p>
-                </div>
+
+              <div className="text-sm">
+                <label className="font-medium text-gray-600">Created</label>
+                <p className="text-gray-800">{new Date(selectedStory.createdAt).toLocaleDateString()}</p>
               </div>
             </div>
           )}
