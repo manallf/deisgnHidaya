@@ -194,7 +194,11 @@ export default function AdminStories() {
     const matchesType = typeFilter === "all" || story.type === typeFilter;
 
     let matchesStatus = true;
-    if (statusFilter === "featured") matchesStatus = parseInt(story.SaveCount) > 50; // Featured if saves > 50
+    if (statusFilter === "featured") {
+      matchesStatus = parseInt(story.SaveCount) > 50; // Featured if saves > 50
+    } else if (statusFilter === "popular") {
+      matchesStatus = parseInt(story.views) > 1000; // Popular if views > 1000
+    }
 
     return matchesSearch && matchesType && matchesStatus;
   });
