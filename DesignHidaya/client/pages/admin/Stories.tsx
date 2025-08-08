@@ -151,7 +151,7 @@ export default function AdminStories() {
     {
       _id: "687ff156f3c51aa50b344978",
       title: "من الظلمة إلى النور",
-      description: "رحلة من اليأس إلى الإيما��",
+      description: "رحلة من اليأس إلى الإيمان",
       background: "كنت أعيش في إسبانيا بلا هدف أو معنى. المادية والملذات لم تملأ الفراغ في قلبي.",
       journeyToIslam: "التقيت بأخت مسلمة في الجامعة غيرت نظرتي للحياة. القرآن والصلاة أصبحا نور حياتي.",
       afterIslam: "الآن أدرس العلوم الإسلامية وأساعد الفتيات الجدد في الإسلام. الحمد لله على هذه النعمة.",
@@ -198,13 +198,16 @@ export default function AdminStories() {
   });
 
   const getStatusBadge = (story: Story) => {
-    if (story.isFeatured) {
+    const saveCount = parseInt(story.SaveCount);
+    const viewCount = parseInt(story.views);
+
+    if (saveCount > 50) {
       return <Badge className="bg-yellow-100 text-yellow-800">Featured</Badge>;
     }
-    if (story.isPublished) {
-      return <Badge className="bg-green-100 text-green-800">Published</Badge>;
+    if (viewCount > 1000) {
+      return <Badge className="bg-green-100 text-green-800">Popular</Badge>;
     }
-    return <Badge variant="secondary">Draft</Badge>;
+    return <Badge variant="secondary">Standard</Badge>;
   };
 
   const getMediaIcon = (mediaType: string) => {
@@ -213,7 +216,7 @@ export default function AdminStories() {
       audio: Play,
       text: Bookmark,
     };
-    
+
     const Icon = icons[mediaType as keyof typeof icons] || Bookmark;
     return <Icon className="h-4 w-4" />;
   };
