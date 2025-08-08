@@ -545,69 +545,8 @@ export default function AdminStories() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="language">Language</Label>
-                <Select value={formData.language} onValueChange={(value) => setFormData(prev => ({ ...prev, language: value }))}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="English">English</SelectItem>
-                    <SelectItem value="Arabic">Arabic</SelectItem>
-                    <SelectItem value="Urdu">Urdu</SelectItem>
-                    <SelectItem value="Turkish">Turkish</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-            
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="authorName">Author Name</Label>
-                <Input
-                  id="authorName"
-                  value={formData.authorName}
-                  onChange={(e) => setFormData(prev => ({ ...prev, authorName: e.target.value }))}
-                  placeholder="Enter author name"
-                  required
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="authorCountry">Author Country</Label>
-                <Input
-                  id="authorCountry"
-                  value={formData.authorCountry}
-                  onChange={(e) => setFormData(prev => ({ ...prev, authorCountry: e.target.value }))}
-                  placeholder="Enter author country"
-                  required
-                />
-              </div>
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="content">Story Content</Label>
-              <Textarea
-                id="content"
-                value={formData.content}
-                onChange={(e) => setFormData(prev => ({ ...prev, content: e.target.value }))}
-                placeholder="Write the story content..."
-                rows={6}
-                required
-              />
-            </div>
-            
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="tags">Tags (comma-separated)</Label>
-                <Input
-                  id="tags"
-                  value={formData.tags}
-                  onChange={(e) => setFormData(prev => ({ ...prev, tags: e.target.value }))}
-                  placeholder="e.g. conversion, faith, journey"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="mediaType">Media Type</Label>
-                <Select value={formData.mediaType} onValueChange={(value: any) => setFormData(prev => ({ ...prev, mediaType: value }))}>
+                <Label htmlFor="type">Media Type</Label>
+                <Select value={formData.type} onValueChange={(value: any) => setFormData(prev => ({ ...prev, type: value }))}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -619,14 +558,107 @@ export default function AdminStories() {
                 </Select>
               </div>
             </div>
-            
-            {formData.mediaType !== "text" && (
+
+            <div className="space-y-2">
+              <Label htmlFor="description">Description</Label>
+              <Textarea
+                id="description"
+                value={formData.description}
+                onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
+                placeholder="Brief description of the story..."
+                rows={2}
+                required
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="name">Author Name</Label>
+                <Input
+                  id="name"
+                  value={formData.name}
+                  onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                  placeholder="Enter author name"
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="country">Author Country</Label>
+                <Input
+                  id="country"
+                  value={formData.country}
+                  onChange={(e) => setFormData(prev => ({ ...prev, country: e.target.value }))}
+                  placeholder="Enter author country"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="background">Background</Label>
+              <Textarea
+                id="background"
+                value={formData.background}
+                onChange={(e) => setFormData(prev => ({ ...prev, background: e.target.value }))}
+                placeholder="Author's background before Islam..."
+                rows={3}
+                required
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="journeyToIslam">Journey to Islam</Label>
+              <Textarea
+                id="journeyToIslam"
+                value={formData.journeyToIslam}
+                onChange={(e) => setFormData(prev => ({ ...prev, journeyToIslam: e.target.value }))}
+                placeholder="How they discovered and embraced Islam..."
+                rows={3}
+                required
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="afterIslam">After Islam</Label>
+              <Textarea
+                id="afterIslam"
+                value={formData.afterIslam}
+                onChange={(e) => setFormData(prev => ({ ...prev, afterIslam: e.target.value }))}
+                placeholder="Life after accepting Islam..."
+                rows={3}
+                required
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="quote">Inspirational Quote</Label>
+                <Input
+                  id="quote"
+                  value={formData.quote}
+                  onChange={(e) => setFormData(prev => ({ ...prev, quote: e.target.value }))}
+                  placeholder="A meaningful quote from the story"
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="tags">Tags (comma-separated)</Label>
+                <Input
+                  id="tags"
+                  value={formData.tags}
+                  onChange={(e) => setFormData(prev => ({ ...prev, tags: e.target.value }))}
+                  placeholder="e.g. conversion, faith, journey"
+                />
+              </div>
+            </div>
+
+            {formData.type !== "text" && (
               <div className="space-y-2">
                 <Label>Upload Media</Label>
                 <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
                   <Upload className="h-12 w-12 text-gray-400 mx-auto mb-2" />
                   <p className="text-sm text-gray-600">
-                    Click to upload or drag and drop your {formData.mediaType} file
+                    Click to upload or drag and drop your {formData.type} file
                   </p>
                 </div>
               </div>
