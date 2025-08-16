@@ -10,8 +10,6 @@ import {
 } from "@/components/ui/dialog";
 import {
   X,
-  Play,
-  Pause,
   ChevronRight,
   ChevronLeft,
   CheckCircle,
@@ -43,9 +41,7 @@ export default function LessonPlayer({
   lessonData,
 }: LessonPlayerProps) {
   const [currentStep, setCurrentStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
-  const [videoRef, setVideoRef] = useState<HTMLVideoElement | null>(null);
 
   const progress = ((currentStep + 1) / lessonData.steps.length) * 100;
   const isLastStep = currentStep === lessonData.steps.length - 1;
@@ -56,55 +52,31 @@ export default function LessonPlayer({
     if (isOpen) {
       setCurrentStep(0);
       setIsCompleted(false);
-      setIsPlaying(false);
     }
   }, [isOpen]);
-
-  // Auto-play video when step changes
-  useEffect(() => {
-    if (videoRef && lessonData.steps[currentStep]?.mediaType === "video") {
-      videoRef.load();
-      setIsPlaying(false);
-    }
-  }, [currentStep, videoRef]);
 
   const handleNext = () => {
     if (isLastStep) {
       setIsCompleted(true);
     } else {
       setCurrentStep(currentStep + 1);
-      setIsPlaying(false);
     }
   };
 
   const handlePrevious = () => {
     if (currentStep > 0) {
       setCurrentStep(currentStep - 1);
-      setIsPlaying(false);
-    }
-  };
-
-  const handlePlayPause = () => {
-    if (videoRef) {
-      if (isPlaying) {
-        videoRef.pause();
-      } else {
-        videoRef.play();
-      }
-      setIsPlaying(!isPlaying);
     }
   };
 
   const handleRestart = () => {
     setCurrentStep(0);
     setIsCompleted(false);
-    setIsPlaying(false);
   };
 
   const handleStepClick = (stepIndex: number) => {
     setCurrentStep(stepIndex);
     setIsCompleted(false);
-    setIsPlaying(false);
   };
 
   const currentStepData = lessonData.steps[currentStep];
@@ -153,47 +125,37 @@ export default function LessonPlayer({
             {/* Media Section */}
             <div className="flex-1 bg-islamic-green-900 relative flex items-center justify-center min-h-[300px]">
               {!isCompleted ? (
-                <>
-                  {currentStepData.mediaType === "video" ? (
-                    <div className="relative w-full h-full flex items-center justify-center">
-                      <video
-                        ref={setVideoRef}
-                        className="max-w-full max-h-full object-contain"
-                        onPlay={() => setIsPlaying(true)}
-                        onPause={() => setIsPlaying(false)}
-                        onEnded={() => setIsPlaying(false)}
-                        poster={`${currentStepData.mediaUrl}-poster.jpg`}
-                      >
-                        <source
-                          src={currentStepData.mediaUrl}
-                          type="video/mp4"
-                        />
-                        Your browser does not support the video tag.
-                      </video>
+                <div className="relative w-full h-full flex items-center justify-center">
+                  <img
+                    src={currentStepData.mediaUrl}
+                    alt={currentStepData.title}
+                    className="max-w-full max-h-full object-contain rounded-lg shadow-lg"
+                  />
 
-                      {/* Video Controls Overlay */}
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <Button
-                          size="lg"
-                          onClick={handlePlayPause}
-                          className="bg-islamic-white/20 hover:bg-islamic-white/30 backdrop-blur-sm border-2 border-white/50 rounded-full w-16 h-16"
-                        >
-                          {isPlaying ? (
-                            <Pause className="w-8 h-8 text-white" />
-                          ) : (
-                            <Play className="w-8 h-8 text-white ml-1" />
-                          )}
-                        </Button>
-                      </div>
-                    </div>
-                  ) : (
-                    <img
-                      src={currentStepData.mediaUrl}
-                      alt={currentStepData.title}
-                      className="max-w-full max-h-full object-contain"
-                    />
-                  )}
-                </>
+                  {/* Navigation Overlay */}
+                  <div className="absolute inset-0 flex items-center justify-between p-4">
+                    <Button
+                      onClick={handlePrevious}
+                      disabled={isFirstStep}
+                      size="lg"
+                      className="bg-islamic-white/20 hover:bg-islamic-white/30 backdrop-blur-sm border-2 border-white/50 rounded-full w-12 h-12 disabled:opacity-30"
+                    >
+                      <ChevronLeft className="w-6 h-6 text-white" />
+                    </Button>
+
+                    <Button
+                      onClick={handleNext}
+                      size="lg"
+                      className="bg-islamic-white/20 hover:bg-islamic-white/30 backdrop-blur-sm border-2 border-white/50 rounded-full w-12 h-12"
+                    >
+                      {isLastStep ? (
+                        <CheckCircle className="w-6 h-6 text-white" />
+                      ) : (
+                        <ChevronRight className="w-6 h-6 text-white" />
+                      )}
+                    </Button>
+                  </div>
+                </div>
               ) : (
                 /* Completion Screen */
                 <div className="text-center text-white p-8">
