@@ -39,33 +39,33 @@ export default function Lessons() {
           title: "Step 1: Facing the Qibla",
           description:
             "Stand upright facing the direction of the Kaaba (Qibla). This is the first requirement for prayer and ensures we are oriented towards the sacred direction.",
-          mediaType: "video",
+          mediaType: "image",
           mediaUrl:
-            "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+            "https://via.placeholder.com/800x450/2E7D32/FFFFFF?text=Step+1:+Facing+the+Qibla",
         },
         {
           title: "Step 2: Making the Niyyah",
           description:
             "Internally intend which prayer you are going to perform. No need to say it aloud. This intention is made in your heart and is essential for the validity of the prayer.",
-          mediaType: "video",
+          mediaType: "image",
           mediaUrl:
-            "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+            "https://via.placeholder.com/800x450/2E7D32/FFFFFF?text=Step+2:+Making+the+Niyyah",
         },
         {
           title: "Step 3: Raising Hands (Takbeer)",
           description:
             "Raise your hands to shoulder level and say 'Allahu Akbar' to begin the prayer. This marks the official start of your connection with Allah.",
-          mediaType: "video",
+          mediaType: "image",
           mediaUrl:
-            "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+            "https://via.placeholder.com/800x450/2E7D32/FFFFFF?text=Step+3:+Raising+Hands+(Takbeer)",
         },
         {
           title: "Step 4: Reciting Al-Fatiha",
           description:
             "Recite the opening chapter of the Quran, Al-Fatiha, which is required in every unit of prayer.",
-          mediaType: "video",
+          mediaType: "image",
           mediaUrl:
-            "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+            "https://via.placeholder.com/800x450/2E7D32/FFFFFF?text=Step+4:+Reciting+Al-Fatiha",
         },
       ],
     },
@@ -76,25 +76,25 @@ export default function Lessons() {
           title: "The Importance of Prayer",
           description:
             "Learn why prayer is one of the Five Pillars of Islam and its significance in a Muslim's daily life.",
-          mediaType: "video",
+          mediaType: "image",
           mediaUrl:
-            "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+            "https://via.placeholder.com/800x450/2E7D32/FFFFFF?text=The+Importance+of+Prayer",
         },
         {
           title: "The Five Daily Prayers",
           description:
             "Understand the timing and names of the five daily prayers: Fajr, Dhuhr, Asr, Maghrib, and Isha.",
-          mediaType: "video",
+          mediaType: "image",
           mediaUrl:
-            "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+            "https://via.placeholder.com/800x450/2E7D32/FFFFFF?text=The+Five+Daily+Prayers",
         },
         {
           title: "Preparing for Prayer",
           description:
             "Learn about the prerequisites for prayer including purification, appropriate clothing, and finding the Qibla.",
-          mediaType: "video",
+          mediaType: "image",
           mediaUrl:
-            "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
+            "https://via.placeholder.com/800x450/2E7D32/FFFFFF?text=Preparing+for+Prayer",
         },
       ],
     },
@@ -114,9 +114,9 @@ export default function Lessons() {
             title: "Introduction",
             description:
               "Welcome to this Islamic lesson. This is a demo of the interactive lesson player.",
-            mediaType: "video",
+            mediaType: "image",
             mediaUrl:
-              "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+              "https://via.placeholder.com/800x450/2E7D32/FFFFFF?text=Introduction",
           },
         ],
       });
